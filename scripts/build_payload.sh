@@ -58,7 +58,7 @@ mkdir -p "$OUT/i18n"
 cp -R "$BUILT/Contents/Resources/i18n/zh-Hans" "$OUT/i18n/zh-Hans"
 cp "$APP_STAGE/Resources/Freefall.entitlements" "$OUT/Freefall.entitlements"
 
-COMMIT="$(git -C "$REPO" rev-parse --short HEAD 2>/dev/null || echo unknown)"
+COMMIT="${FREEFALL_COMMIT:-$(git -C "$REPO" rev-parse --short HEAD 2>/dev/null || echo unknown)}"
 BUILT_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 cat > "$OUT/version.json" <<EOF
 {

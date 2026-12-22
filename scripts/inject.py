@@ -127,6 +127,9 @@ def stage() -> dict:
     shutil.copytree(app_src, app_dir, ignore=ignore, dirs_exist_ok=True)
     # bundle.sh reads ../src/freefall/model_picks.json
     src_link = staging / "src"
+    wanted_src = (repo / "src").resolve()
+    if src_link.is_symlink() and src_link.resolve() != wanted_src:
+        src_link.unlink()
     if not src_link.exists():
         src_link.symlink_to(repo / "src", target_is_directory=True)
 
