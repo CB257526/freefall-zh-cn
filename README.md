@@ -1,8 +1,10 @@
-# Freefall 中文汉化与增强包
+# Freefall 中文汉化与增强包（仅 macOS）
 
-把官方原版 **Freefall** 变成简体中文版，并附带面向高延迟模型/中转站渠道的实用增强。
+**Freefall 汉化包**：把官方原版 **Freefall** 变成简体中文版，并附带面向高延迟模型/中转站渠道的实用增强。
 
 不用重新下载整个软件，也不用自己编译：装好官方原版之后，运行一个脚本，Freefall 的界面、菜单、弹窗和提示就会变成中文，并在设置中增加「画面过期阈值」调节选项；想换回英文原版，再运行另一个脚本就行。
+
+> **平台支持：当前仅支持 macOS。** 本汉化包只适配官方 Freefall 的 **macOS 客户端**（Apple 芯片，macOS 14 Sonoma 及以上）；Freefall 的 Windows / Linux 客户端（预览版）暂未支持，Intel 芯片的 Mac 也不支持。
 
 > 这是第三方非官方项目，不是 Freefall 官方发布。Freefall 本身是 [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) 的开源项目。
 
@@ -33,11 +35,12 @@
 
 | 项目 | 要求 |
 |---|---|
+| 平台 | **仅 macOS**（Windows / Linux 客户端暂不支持） |
 | 电脑 | Apple 芯片的 Mac（M1 / M2 / M3 / M4 等） |
 | 系统 | macOS 14 Sonoma 或更新版本 |
 | Freefall | 官方原版 **0.3.0**（当前汉化包对应这个版本） |
 
-> 暂不支持 Intel 芯片的 Mac。Freefall 发布新版本后，需要等汉化包适配对应版本。
+> 仅支持 macOS 上的 Apple 芯片 Mac；Intel 芯片的 Mac、Windows 和 Linux 客户端暂不支持。Freefall 发布新版本后，需要等汉化包适配对应版本。
 
 ## 怎么用
 
@@ -50,15 +53,14 @@
 ### 第 2 步：获取本汉化包
 
 ```sh
-git clone <本仓库地址> freefall-enhance
-cd freefall-enhance
+git clone <本仓库地址>
 ```
 
-不方便用 git 的话，也可以在仓库网页上点「Code → Download ZIP」，解压后进入解压出来的文件夹。
+然后进入克隆出来的文件夹（文件夹名与仓库名一致）。不方便用 git 的话，也可以在仓库网页上点「Code → Download ZIP」，解压后进入解压出来的文件夹。
 
 ### 第 3 步：运行安装脚本
 
-打开「终端」，进入 `freefall-enhance` 文件夹，运行：
+打开「终端」，进入汉化包文件夹，运行：
 
 ```sh
 ./install.sh
