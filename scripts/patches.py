@@ -315,6 +315,14 @@ PATCHES: list[dict] = [
             ('            title = "What Freefall sends"', '            title = L10n.t("What Freefall sends")'),
         ],
     },
+    {
+        "id": "client-show-error-translate",
+        "file": "Sources/FreefallClient/UI/BuddyModel.swift",
+        "replacements": [(
+            "    public func showError(_ text: String) { set(state: .error, text: CompanionNotice.fit(text)) }",
+            "    public func showError(_ text: String) { set(state: .error, text: CompanionNotice.fit(L10n.t(text))) }",
+        )],
+    },
 ]
 
 

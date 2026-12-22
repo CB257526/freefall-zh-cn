@@ -1,6 +1,276 @@
 {
   "rules": [
     {
+      "id": "brain-live-voice-stays-local",
+      "pattern": "^Voice stays on this Mac is on: Live mode would stream your voice to its model$",
+      "replacement": "已开启“语音只留在本机”：实时模式会将你的语音流式传输到其模型"
+    },
+    {
+      "id": "brain-live-local-model-in-use",
+      "pattern": "^(.+?) is in use on this Mac: Live mode would stream your voice to its model$",
+      "replacement": "$1 正在本机使用：实时模式会将你的语音流式传输到其模型"
+    },
+    {
+      "id": "brain-live-voice-stream-refused",
+      "pattern": "^(.+?): Live mode would stream your voice to its model$",
+      "replacement": "$1：实时模式会将你的语音流式传输到其模型"
+    },
+    {
+      "id": "brain-speech-too-long",
+      "pattern": "^(.+?) speech-to-text takes at most (.+?) s at a time; this was (.+?) s, so nothing was sent$",
+      "replacement": "$1 语音转文字每次最多 $2 秒；本次为 $3 秒，因此未发送任何内容"
+    },
+    {
+      "id": "brain-local-whisper-error-try",
+      "pattern": "^Local Whisper error \\(HTTP (.+?)\\)\\. Try again or type\\.$",
+      "replacement": "本机 Whisper 错误（HTTP $1）。请重试或改为输入。"
+    },
+    {
+      "id": "brain-local-whisper-error",
+      "pattern": "^Local Whisper error \\(HTTP (.+?)\\)\\.$",
+      "replacement": "本机 Whisper 错误（HTTP $1）。"
+    },
+    {
+      "id": "brain-local-whisper-redirect-not-followed",
+      "pattern": "^Local Whisper redirected \\(HTTP (.+?)\\); not followed\\.$",
+      "replacement": "本机 Whisper 已重定向（HTTP $1）；未跟随重定向。"
+    },
+    {
+      "id": "brain-local-whisper-redirect",
+      "pattern": "^Local Whisper redirected \\(HTTP (.+?)\\)\\.$",
+      "replacement": "本机 Whisper 已重定向（HTTP $1）。"
+    },
+    {
+      "id": "brain-refused-redirect",
+      "pattern": "^REFUSED: (.+?) redirects elsewhere$",
+      "replacement": "已拒绝：$1 重定向到了其他地址"
+    },
+    {
+      "id": "brain-refused",
+      "pattern": "^REFUSED: (.+)$",
+      "replacement": "已拒绝：$1"
+    },
+    {
+      "id": "brain-command-did-not-run",
+      "pattern": "^“(.+?)” did not run: (.+)$",
+      "replacement": "“$1”未执行：$2"
+    },
+    {
+      "id": "settings-stale-grant-app-names-both",
+      "pattern": "Screen Recording and Accessibility(?=, select Freefall)",
+      "replacement": "屏幕录制与辅助功能"
+    },
+    {
+      "id": "settings-stale-grant-app-name-screen",
+      "pattern": "Screen Recording(?=, select Freefall)",
+      "replacement": "屏幕录制"
+    },
+    {
+      "id": "settings-stale-grant-app-name-accessibility",
+      "pattern": "Accessibility(?=, select Freefall)",
+      "replacement": "辅助功能"
+    },
+    {
+      "id": "onboarding-cli-selected",
+      "pattern": "^(.+?): selected$",
+      "replacement": "已选择 $1"
+    },
+    {
+      "id": "perm-allow-override",
+      "pattern": "^Allow System & App Protection Override$",
+      "replacement": "允许系统与应用保护覆盖"
+    },
+    {
+      "id": "popover-talk-hold",
+      "pattern": "^Talk: hold (.+)$",
+      "replacement": "说话：按住 $1"
+    },
+    {
+      "id": "popover-talk-shortcut-hold",
+      "pattern": "^Talk shortcut: hold (.+?), from any app$",
+      "replacement": "说话快捷键：在任意应用中按住 $1"
+    },
+    {
+      "id": "runtime-brain-start-failed",
+      "pattern": "^Could not start the brain \\((.+?)\\): (.+)$",
+      "replacement": "无法启动大脑（$1）：$2"
+    },
+    {
+      "id": "runtime-brain-stopped",
+      "pattern": "^The brain stopped: (.+)$",
+      "replacement": "大脑已停止：$1"
+    },
+    {
+      "id": "overlay-blocked-by",
+      "pattern": "^Blocked by (.+)$",
+      "replacement": "被 $1 阻止"
+    },
+    {
+      "id": "executor-off-target-window",
+      "pattern": "^off_target_window: that point is not on a visible part of (.+?)'s windows \\(a gap or the border around them\\); aim inside a visible part of the app$",
+      "replacement": "off_target_window: 该位置不在 $1 的窗口可见部分内（可能是窗口间的空隙或边缘）；请瞄准应用的可见区域"
+    },
+    {
+      "id": "executor-off-target-app",
+      "pattern": "^off_target_app: Private mode inserts only into (.+?); switch to it and try again$",
+      "replacement": "off_target_app: 隐私模式只会填入 $1；请先切换到该应用后重试"
+    },
+    {
+      "id": "overlay-password-paused",
+      "pattern": "^Screen paused: a password field is focused$",
+      "replacement": "屏幕已暂停：焦点位于密码栏"
+    },
+    {
+      "id": "overlay-password-focused-unknown",
+      "pattern": "^Freefall can't check the focused field for a password\\. Click into the app to continue\\.$",
+      "replacement": "Freefall 无法检查当前焦点字段是否为密码栏。请点击应用内继续。"
+    },
+    {
+      "id": "overlay-password-page-unknown",
+      "pattern": "^Freefall can't check this page for password fields\\. Click into the page to continue\\.$",
+      "replacement": "Freefall 无法检查此页面的密码栏。请点击页面内继续。"
+    },
+    {
+      "id": "overlay-password-page-too-large",
+      "pattern": "^This page is too large to check for password fields\\. Click into a field to continue\\.$",
+      "replacement": "此页面过大，无法检查密码栏。请点击输入框继续。"
+    },
+    {
+      "id": "overlay-password-page-hidden",
+      "pattern": "^Freefall can't see this page's content, so it can't check it for password fields\\.$",
+      "replacement": "Freefall 看不到此页面的内容，因此无法检查密码栏。"
+    },
+    {
+      "id": "companion-reconnecting-full-reason",
+      "pattern": "^Freefall lost its connection to the brain \\((.+?)\\)\\. It is reconnecting by itself \\(try ([0-9]+) of ([0-9]+)\\)\\. Nothing runs until it is back\\.$",
+      "replacement": "Freefall 与大脑的连接已断开（$1）。它正在自动重连（第 $2 次，共 $3 次）。在恢复连接前不会执行任何任务。"
+    },
+    {
+      "id": "companion-reconnecting-full",
+      "pattern": "^Freefall lost its connection to the brain\\. It is reconnecting by itself \\(try ([0-9]+) of ([0-9]+)\\)\\. Nothing runs until it is back\\.$",
+      "replacement": "Freefall 与大脑的连接已断开。它正在自动重连（第 $1 次，共 $2 次）。在恢复连接前不会执行任何任务。"
+    },
+    {
+      "id": "companion-brain-unreachable-full-reason",
+      "pattern": "^Freefall could not reach the brain after ([0-9]+) tries \\((.*)\\)\\. Check Settings > Brain, or ask again to try once more\\.$",
+      "replacement": "Freefall 在尝试 $1 次后仍无法连接大脑（$2）。请检查“设置 > 大脑”，或再次询问重试。"
+    },
+    {
+      "id": "companion-brain-unreachable-full",
+      "pattern": "^Freefall could not reach the brain after ([0-9]+) tries\\. Check Settings > Brain, or ask again to try once more\\.$",
+      "replacement": "Freefall 在尝试 $1 次后仍无法连接大脑。请检查“设置 > 大脑”，或再次询问重试。"
+    },
+    {
+      "id": "companion-choose-cloud-for-live-full",
+      "pattern": "^To use Live, choose Cloud instead of (.+?) in Settings > Voice > Speech recognition\\. Live streams your voice to its model\\.$",
+      "replacement": "要使用实时模式，请在“设置 > 语音 > 语音识别”中选择云端，而非 $1。实时模式会将你的语音流式传输到模型。"
+    },
+    {
+      "id": "companion-live-cloud-for-speech-full",
+      "pattern": "^To use Live, in Settings > Voice choose Cloud for Speech recognition and turn off Voice stays on this Mac\\. Live streams your voice to its model\\.$",
+      "replacement": "要使用实时模式，请在设置 > 语音中将语音识别设为云端，并关闭“语音只留在本机”。实时模式会将你的语音流式传输到模型。"
+    },
+    {
+      "id": "companion-live-turn-off-voice-stays-full",
+      "pattern": "^To use Live, turn off Voice stays on this Mac in Settings > Voice\\. Live streams your voice to its model\\.$",
+      "replacement": "要使用实时模式，请在设置 > 语音中关闭“语音只留在本机”。实时模式会将你的语音流式传输到模型。"
+    },
+    {
+      "id": "companion-live-brain-local-full",
+      "pattern": "^To use Live, start the brain with a cloud --stt, or set stt in ~/.config/freefall/config\\.toml\\. If you just changed Settings > Voice, try again in a moment\\.$",
+      "replacement": "要使用实时模式，请使用云端 --stt 启动大脑，或在 ~/.config/freefall/config.toml 中设置 stt。如果你刚修改了“设置 > 语音”，请稍等片刻再试。"
+    },
+    {
+      "id": "companion-own-brain-missing",
+      "pattern": "^The brain Freefall started is not running, so Freefall did not connect\\. Retry, or to use a brain you started yourself, turn off Start the brain automatically in Settings > Brain\\.$",
+      "replacement": "Freefall 启动的大脑未运行，因此 Freefall 未连接。请重试，或若要使用自己启动的大脑，请在“设置 > 大脑”中关闭“自动启动大脑”。"
+    },
+    {
+      "id": "companion-next-step-key",
+      "pattern": "\\.?\\s*Re-enter the key in Settings > Models\\.",
+      "replacement": "。请在“设置 > 模型”中重新输入密钥。"
+    },
+    {
+      "id": "companion-next-step-quota",
+      "pattern": "\\.?\\s*Wait a minute or pick another model\\.",
+      "replacement": "。请稍等，或选择其他模型。"
+    },
+    {
+      "id": "companion-next-step-slow",
+      "pattern": "\\.?\\s*Try again, or pick a faster model\\.",
+      "replacement": "。请重试，或选择更快的模型。"
+    },
+    {
+      "id": "companion-next-step-network",
+      "pattern": "\\.?\\s*Check your connection or proxy, then try again\\.",
+      "replacement": "。检查网络连接或代理，然后重试。"
+    },
+    {
+      "id": "settings-microphone-restricted-full",
+      "pattern": "^Freefall cannot hear you: the microphone is restricted on this Mac \\(by a profile or Screen Time\\)\\. Type your request instead\\.$",
+      "replacement": "Freefall 无法听到你的声音：这台 Mac 上的麦克风受到限制（由配置描述文件或屏幕使用时间所致）。请改为输入请求。"
+    },
+    {
+      "id": "settings-control-permission-note",
+      "pattern": "^On this macOS, Accessibility for apps like Freefall is called (.+?)\\. You can choose only the apps Freefall may control \\(Ask First or At Any Time\\) instead of Bypass System Protections\\.$",
+      "replacement": "在这版 macOS 上，Freefall 这类应用的“辅助功能”被称为“$1”。你可以只允许 Freefall 控制所选的应用（“先询问”或“随时允许”），而不必使用“绕过系统保护”。"
+    },
+    {
+      "id": "settings-control-permission-override-name",
+      "pattern": "System & App Protection Override",
+      "replacement": "系统与应用保护覆盖"
+    },
+    {
+      "id": "model-choice-demo-prefix",
+      "pattern": "^This is the Demo model\\. It is a scripted demo: it shows a plan and where it would act, but it never clicks or types\\. Pick a real model to get work done\\.",
+      "replacement": "这是演示模型。它是脚本化演示：会显示计划和将要执行操作的位置，但绝不会点击或输入。请选择真实模型来完成工作。"
+    },
+    {
+      "id": "model-choice-needs-key-prefix",
+      "pattern": "^(.+?) needs a key before it can work\\.",
+      "replacement": "$1 需要先配置 API 密钥才能使用。"
+    },
+    {
+      "id": "model-choice-chatgpt-suffix",
+      "pattern": "\\s*You are signed in to ChatGPT in the Codex CLI, so Freefall can use that plan with no API key\\.",
+      "replacement": "你已在 Codex CLI 中登录 ChatGPT，因此 Freefall 无需 API 密钥即可使用该套餐。"
+    },
+    {
+      "id": "model-choice-key-saved-suffix",
+      "pattern": "\\s*Your (.+?) key is already saved\\.",
+      "replacement": "你的 $1 密钥已保存。"
+    },
+    {
+      "id": "model-choice-paste-suffix",
+      "pattern": "\\s*Paste it in Settings > Models, or pick another model\\.",
+      "replacement": "请在“设置 > 模型”中粘贴密钥，或选择其他模型。"
+    },
+    {
+      "id": "update-different-developer",
+      "pattern": "^The downloaded app is signed by a different developer \\((.+?)\\), so it was not installed\\.$",
+      "replacement": "已下载的应用由其他开发者（$1）签名，因此未安装。"
+    },
+    {
+      "id": "update-manifest-other-developer",
+      "pattern": "^The signed manifest names another developer \\((.+?)\\), so the update was not installed\\.$",
+      "replacement": "已签名的更新清单指定了其他开发者（$1），因此未安装更新。"
+    },
+    {
+      "id": "settings-external-brain-note-full",
+      "pattern": "^Using the brain already running at (.+?)\\. Your (.+?) key is saved in Freefall, but this brain was started outside the app and uses its own environment \\((.+?)\\)\\.$",
+      "replacement": "正在使用已在 $1 运行的大脑。你的 $2 密钥已保存在 Freefall 中，但此大脑是在应用之外启动的，使用其自身环境（$3）。"
+    },
+    {
+      "id": "executor-system-shortcut-refused",
+      "pattern": "^bad_command: system shortcut \\(app search, app switcher, screenshot, Dock, VoiceOver or a focus key\\) is not sent while keys go only to the shared app$",
+      "replacement": "bad_command: 系统快捷键（应用搜索、应用切换器、截屏、Dock、VoiceOver 或聚焦键）不会发送，因为按键只发给共享应用"
+    },
+    {
+      "id": "executor-modified-type-refused",
+      "pattern": "^bad_command: text is not typed while cmd or control is held \\(it would run shortcuts\\); release them first$",
+      "replacement": "bad_command: 按住 cmd 或 control 时不会输入文本（否则会运行快捷键）；请先松开这些键"
+    },
+    {
       "id": "time-seconds-only",
       "pattern": "^([0-9]+(?:\\.[0-9]+)?) s$",
       "replacement": "$1 秒"
@@ -728,7 +998,7 @@
     {
       "id": "companion-choose-cloud-for-live",
       "pattern": "^To use Live, choose Cloud instead of (.+?) in Settings > Voice > Speech recognition\\.$",
-      "replacement": "要使用实时模式，请在“设置 > 语音 > 语音识别”中选择 Cloud，而非 $1。"
+      "replacement": "要使用实时模式，请在“设置 > 语音 > 语音识别”中选择云端，而非 $1。"
     },
     {
       "id": "companion-reconnecting-fragment",
@@ -759,6 +1029,11 @@
       "id": "voice-model-on-this-mac",
       "pattern": "^(.+) \\(on this Mac\\)$",
       "replacement": "$1（本机）"
+    },
+    {
+      "id": "ollama-terminal-nosize",
+      "pattern": "\\s*Terminal\\. Freefall never downloads it for you\\.",
+      "replacement": "。Freefall 绝不会替你下载它。"
     }
   ]
 }
