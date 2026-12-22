@@ -20,7 +20,7 @@ import common
 import patches
 import textwrap
 
-SKIP_APP_FILES = {"Shots.swift", "SelfTest.swift"}
+SKIP_APP_FILES = {"Shots.swift", "SelfTest.swift", "StaleThresholdView.swift"}
 UI_WRAP_GLOBS = ["Sources/FreefallApp/*.swift", "Sources/FreefallClient/UI/*.swift"]
 
 
@@ -137,6 +137,8 @@ def stage() -> dict:
     l10n_dir = app_dir / "Sources/FreefallCore/L10n"
     l10n_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(common.ROOT / "engine/L10n.swift", l10n_dir / "L10n.swift")
+    shutil.copy2(common.ROOT / "engine/StaleThreshold.swift", l10n_dir / "StaleThreshold.swift")
+    shutil.copy2(common.ROOT / "engine/StaleThresholdView.swift", app_dir / "Sources/FreefallApp/StaleThresholdView.swift")
 
     # 2. hand patches
     patched_ids: list[str] = []

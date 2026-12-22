@@ -323,6 +323,93 @@ PATCHES: list[dict] = [
             "    public func showError(_ text: String) { set(state: .error, text: CompanionNotice.fit(L10n.t(text))) }",
         )],
     },
+    {
+        "id": "client-session-set-stale",
+        "file": "Sources/FreefallClient/ClientSession.swift",
+        "replacements": [(
+            "    /// Swap the voice (Settings > Voice changed): stops the old one first.\n"
+            "    public func setSpeech(_ settings: SpeechSettings?, key: () -> String?) {",
+            "    /// Update the stale-frame click guard threshold live without reconnecting.\n"
+            "    public func setStaleMs(_ ms: Double) {\n"
+            "        history.staleMs = ms\n"
+            "    }\n"
+            "\n"
+            "    /// Swap the voice (Settings > Voice changed): stops the old one first.\n"
+            "    public func setSpeech(_ settings: SpeechSettings?, key: () -> String?) {",
+        )],
+    },
+    {
+        "id": "app-state-stale-threshold",
+        "file": "Sources/FreefallApp/AppState.swift",
+        "replacements": [
+            (
+                "    /// How much pointer motion counts as \"you took control\" in Drive and Dry-run.\n"
+                "    @Published var pointerTolerance: PointerTolerance {\n"
+                "        didSet {\n"
+                "            defaults.set(pointerTolerance.rawValue, forKey: \"pointerTolerance\")\n"
+                "            if pointerTolerance != oldValue, session != nil { connect() }  // the input tap reads it at session start\n"
+                "        }\n"
+                "    }",
+                "    /// How much pointer motion counts as \"you took control\" in Drive and Dry-run.\n"
+                "    @Published var pointerTolerance: PointerTolerance {\n"
+                "        didSet {\n"
+                "            defaults.set(pointerTolerance.rawValue, forKey: \"pointerTolerance\")\n"
+                "            if pointerTolerance != oldValue, session != nil { connect() }  // the input tap reads it at session start\n"
+                "        }\n"
+                "    }\n"
+                "    /// Stale-frame click guard threshold (Settings > Safety / General).\n"
+                "    @Published var staleThresholdPreset: StaleThresholdPreset {\n"
+                "        didSet {\n"
+                "            defaults.set(staleThresholdPreset.rawValue, forKey: StaleThresholdPreset.presetDefaultsKey)\n"
+                "            session?.setStaleMs(effectiveStaleMs)\n"
+                "        }\n"
+                "    }\n"
+                "    @Published var staleThresholdCustomMs: Double {\n"
+                "        didSet {\n"
+                "            let clamped = StaleThresholdPreset.clampedCustomMs(staleThresholdCustomMs)\n"
+                "            if clamped != staleThresholdCustomMs {\n"
+                "                staleThresholdCustomMs = clamped\n"
+                "                return\n"
+                "            }\n"
+                "            defaults.set(staleThresholdCustomMs, forKey: StaleThresholdPreset.customMsDefaultsKey)\n"
+                "            session?.setStaleMs(effectiveStaleMs)\n"
+                "        }\n"
+                "    }\n"
+                "    var effectiveStaleMs: Double {\n"
+                "        staleThresholdPreset.resolvedMs(customMs: staleThresholdCustomMs)\n"
+                "    }",
+            ),
+            (
+                "        pointerTolerance = PointerTolerance(rawValue: d.string(forKey: \"pointerTolerance\") ?? \"\") ?? .standard",
+                "        pointerTolerance = PointerTolerance(rawValue: d.string(forKey: \"pointerTolerance\") ?? \"\") ?? .standard\n"
+                "        staleThresholdPreset = StaleThresholdPreset(rawValue: d.string(forKey: StaleThresholdPreset.presetDefaultsKey) ?? \"\") ?? .standard\n"
+                "        let savedStaleMs = d.object(forKey: StaleThresholdPreset.customMsDefaultsKey) as? Double ?? StaleThresholdPreset.defaultCustomMs\n"
+                "        staleThresholdCustomMs = StaleThresholdPreset.clampedCustomMs(savedStaleMs)",
+            ),
+            (
+                "        cfg.pointerTolerance = pointerTolerance",
+                "        cfg.pointerTolerance = pointerTolerance\n"
+                "        cfg.staleMs = effectiveStaleMs",
+            ),
+        ],
+    },
+    {
+        "id": "settings-stale-threshold",
+        "file": "Sources/FreefallApp/SettingsView.swift",
+        "replacements": [(
+            "            }\n"
+            "        }\n"
+            "    }\n"
+            "\n"
+            "    var brainSection: some View {",
+            "            }\n"
+            "            StaleThresholdRow(preset: $state.staleThresholdPreset, customMs: $state.staleThresholdCustomMs)\n"
+            "        }\n"
+            "    }\n"
+            "\n"
+            "    var brainSection: some View {",
+        )],
+    },
 ]
 
 
