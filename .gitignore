@@ -4,4 +4,13 @@ __pycache__/
 *.pyc
 .DS_Store
 .workbuddy/
+
+# Internal / AI-facing docs stay local and are not tracked by git.
+docs-ai/
+zh-cn/HANDOFF.md
+zh-cn/README.md
+zh-cn/glossary.md
+zh-cn/style-guide.md
+zh-cn/inventory/*.md
+
 zh-cn/inventory/audit-report.json

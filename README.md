@@ -1,98 +1,133 @@
-# Freefall 增强项目（freefall-enhance）
+# Freefall 简体中文汉化包
 
-给开源项目 [Freefall](../freefall) 做**外挂式增强**的独立项目：不改原仓库源码，通过“预编译 payload + 补丁式安装”的方式，把增强后的主程序替换进用户已安装的官方 `Freefall.app`。当前第一个（也是唯一一个）增强是 **简体中文汉化（zh-Hans）**。
+把官方原版 **Freefall** 变成简体中文版的小工具。
 
-> 当前状态：**简体中文翻译已完成并通过审计；payload 已编译（`payload/0.3.0/`，约 10 MB）**。
-> - 运行时引擎、锚点补丁、动态文案包装、词典分片、提取/审计/打包/安装/还原脚本均已验证；
-> - `python3 scripts/audit.py --strict --anchors` 通过（781 键全部有中文、152 条动态规则、25 个锚点 + 16 个文件 132 处动态包装）；
-> - 已用本地 `Freefall.app` 临时副本验证：`install.sh` 安装、重签名、`restore.sh` 还原，以及 `--render-onboarding` 中文界面渲染（`--shot settings/popover/history/onboarding/disclosure` 均正常启动退出）。
+不用重新下载整个软件，也不用自己编译：装好官方原版之后，运行一个脚本，Freefall 的界面、菜单、弹窗和提示就会变成中文；想换回英文原版，再运行另一个脚本就行。
 
-## 它是什么、怎么工作
+> 这是第三方非官方项目，不是 Freefall 官方发布。Freefall 本身是 [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) 的开源项目。
 
-Freefall 是 Swift 编译的原生 macOS 应用，不能像 Electron 那样直接改 `app.asar` 里的 JS。这里的做法是：
+## 安装后哪些地方会变中文
 
-1. 把 Freefall 的 `app/` 复制到暂存区 `.staging/app/`（**原仓库只读，0 改动**）；
-2. 放进运行时翻译引擎 `L10n.swift`，对少量锚点打补丁（`scripts/patches.py`），并把动态 SwiftUI 文本自动包一层 `L10n.t(...)`（`scripts/textwrap.py`）；
-3. 生成 `zh-Hans.lproj/Localizable.strings`、`InfoPlist.strings` 和 `i18n/zh-Hans/*.json`；
-4. 走 Freefall 自带的 `app/scripts/bundle.sh` 编译、签名，产出 **payload**：汉化版主程序 `Freefall`（约 10 MB）+ 中文资源 + entitlements + `version.json`；
-5. 用户机器上运行 `./install.sh`：找到官方原版 `Freefall.app` → 备份为 `Freefall.app.orig` → 只替换 `Contents/MacOS/Freefall` 为 payload 主程序、注入中文资源、给 Info.plist 标记 `zh-Hans`、重签名 → 原版 app 直接变中文；`./restore.sh` 一键还原。原版内置的 Python 大脑（`Contents/Resources/brain`）保留不动。
+- 设置界面：通用、语音、模型、安全、快捷键、隐私、关于
+- 首次打开的新手引导：智能体、分享与权限、语音、练习
+- 主面板、历史记录、屏幕上的悬浮提示和气泡
+- 菜单栏菜单、窗口标题、弹窗和错误提示
+- 系统权限弹窗里的说明文字
 
-## 目录结构
+品牌名（Freefall、OpenAI、Claude、Whisper 等）、模型名、快捷键名称（如 `⌃Space`、`Esc`）和命令保持原样，这是有意保留的。
 
-```text
-freefall-enhance/
-├── README.md                       # 本文件
-├── install.sh                      # 用户入口：把 payload 装进已安装的原版 Freefall.app
-├── restore.sh                      # 用户入口：从 Freefall.app.orig 还原官方版
-├── engine/
-│   └── L10n.swift                  # 运行时翻译引擎（JSON 词典 + 动态规则 + 缺词日志）
-├── scripts/
-│   ├── common.py                   # 路径、分片表、过滤规则
-│   ├── swift_text.py               # Swift 字符串/调用扫描工具
-│   ├── extract_strings.py          # 扫描 Freefall 源码 → 英文文案清单 + 词典骨架
-│   ├── textwrap.py                 # 把动态 SwiftUI 文本包成 L10n.t(...)
-│   ├── patches.py                  # 手工锚点补丁（AppKit 菜单/弹窗、Core 提示、辅助函数等）
-│   ├── build_strings.py            # 词典 → Localizable.strings / InfoPlist.strings / 运行时 JSON
-│   ├── inject.py                   # 暂存 + 注入 + 资源生成（--dry-run 只校验锚点）
-│   ├── audit.py                    # 静态审计（词典/占位符/术语/覆盖率/锚点干跑）
-│   ├── build_payload.sh            # 注入 + 编译 + 打包 payload/<version>/
-│   └── seed_keys.json              # 补丁引入的额外键
-├── payload/                        # 预编译 payload 输出目录（当前只有 README）
-├── zh-cn/                          # ★ 汉化目录：翻译 AI 只在这里工作
-│   ├── HANDOFF.md                  # 给翻译 AI 的交接文档（先读这个）
-│   ├── README.md
-│   ├── glossary.md                 # 术语表
-│   ├── style-guide.md              # 文案规范（占位符/标点/长度/禁区）
-│   ├── dicts/zh-Hans/              # 21 个文案分片 + info-plist.json + dynamic-rules.json
-│   └── inventory/                  # 自动生成：inventory.json/.md、templates.json/.md、audit-report.json
-├── .github/workflows/              # 可选：上游更新后自动构建 payload 的 CI 骨架
-└── Makefile                        # 常用命令快捷方式
-```
+## 使用前请确认
 
-## 常用命令
+| 项目 | 要求 |
+|---|---|
+| 电脑 | Apple 芯片的 Mac（M1 / M2 / M3 / M4 等） |
+| 系统 | macOS 14 Sonoma 或更新版本 |
+| Freefall | 官方原版 **0.3.0**（当前汉化包对应这个版本） |
+
+> 暂不支持 Intel 芯片的 Mac。Freefall 发布新版本后，需要等汉化包适配对应版本。
+
+## 怎么用
+
+### 第 1 步：安装官方原版 Freefall
+
+从 [Freefall 官方发布页](https://github.com/walidboulanouar/freefall/releases) 下载 `Freefall-macOS.dmg`（认准 **0.3.0** 版本），打开后把 Freefall 拖进「应用程序」文件夹。
+
+先正常打开一次，确认原版可以运行，然后退出 Freefall。
+
+### 第 2 步：获取本汉化包
 
 ```sh
-# 1) 重新扫描 Freefall 源码（新增文案时；不会覆盖已有译文）
-python3 scripts/extract_strings.py --init-dicts
-
-# 2) 静态审计（翻译阶段反复运行；--todo 列出未翻译；--strict 要求全部完成）
-python3 scripts/audit.py --todo
-python3 scripts/audit.py --anchors
-
-# 3) 生成 payload（需要 macOS 14+、Swift 6、Python 3.11+；会调用 Freefall 的 bundle.sh）
-./scripts/build_payload.sh
-
-# 4) 安装到已安装的官方 Freefall.app（用户侧，无需编译）
-./install.sh --app /Applications/Freefall.app
-
-# 5) 还原官方版
-./restore.sh --app /Applications/Freefall.app
+git clone <本仓库地址> freefall-enhance
+cd freefall-enhance
 ```
 
-默认假设 Freefall 源码在 `../freefall`（即 `/Users/cb/Desktop/test2/freefall`），可用 `FREEFALL_REPO=/path/to/freefall` 或 `--repo` 覆盖。
+不方便用 git 的话，也可以在仓库网页上点「Code → Download ZIP」，解压后进入解压出来的文件夹。
 
-## 当前进度
+### 第 3 步：运行安装脚本
 
-- 提取清单：**781 个唯一键**（literal 195 / dynamic 581 / plist 5）+ **167 条动态模板**；
-- 翻译：781 键全部完成，`dynamic-rules.json` **152 条规则**；`audit.py --strict --anchors` 通过；
-- 锚点：25 个手工锚点 + 16 个文件里的 132 处动态文本自动包装；
-- 构建：`payload/0.3.0/` 已生成（`Freefall` 主程序 10 MB + `zh-Hans.lproj` + `i18n/zh-Hans` + entitlements + `version.json`）；
-- 验证：本地副本安装/还原/重签名通过；引导页全部页面 `--render-onboarding` 中文渲染已核对；`--shot` 各窗口正常启动。
+打开「终端」，进入 `freefall-enhance` 文件夹，运行：
 
-翻译规范与交接说明仍保留在 [`zh-cn/HANDOFF.md`](zh-cn/HANDOFF.md)。
+```sh
+./install.sh
+```
 
-## 上游更新时
+看到下面这行，就说明汉化装好了：
 
-1. 更新 Freefall 源码（原仓库 `git pull` 到新版本）；
-2. `python3 scripts/extract_strings.py --init-dicts` 看新增/变更文案；
-3. `python3 scripts/audit.py --anchors` 看锚点是否仍命中（失效时按报错更新 `scripts/patches.py`）；
-4. 补译新增文案；运行 `./scripts/build_payload.sh` 生成对应新版本的 `payload/<version>/`；
-5. 发布新汉化包；用户更新官方 app 后重跑 `./install.sh`。
+```text
+==> Done. Freefall 0.3.0 at /Applications/Freefall.app is now in Simplified Chinese.
+```
 
-## 注意事项
+几点说明：
 
-- **不要提交 `.staging/` 与 `build/`**（已在 `.gitignore`）。
-- 替换主程序并重签名后，macOS 首次启动会重新询问屏幕录制/辅助功能/麦克风权限（签名变了，和参考项目一致）。
-- payload 必须与官方 app 版本匹配；`install.sh` 会校验版本并在不匹配时明确报错。
-- 原版 app 里的 `Contents/Resources/brain`（内置 Python 大脑）保持不变；只替换主程序二进制与中文资源。
-- 参考项目：`/Users/cb/Desktop/test/antigravity-desktop-cn`（Electron 版注入思路来源）。
+- 如果 Freefall 不在「应用程序」文件夹，可以指定路径：`./install.sh --app /你的路径/Freefall.app`
+- 脚本只用 macOS 自带的工具，不需要安装 Xcode，也不需要编译，通常几秒钟完成。
+- 第一次安装时，脚本会把原版完整备份为 `Freefall.app.orig`，之后随时可以还原。
+
+### 第 4 步：打开 Freefall
+
+打开 Freefall，界面就是中文了。
+
+**首次启动会重新请求权限**（屏幕录制、辅助功能、麦克风等）：因为主程序被替换并重新签名，macOS 会把它当成一个新的版本，需要在「系统设置 → 隐私与安全性」里重新允许一次。这是正常现象，不是安装失败。
+
+## 想换回英文原版
+
+```sh
+./restore.sh
+```
+
+脚本会用备份的 `Freefall.app.orig` 把官方原版恢复回去。如果 Freefall 不在默认位置，同样加 `--app /你的路径/Freefall.app`。
+
+## 常见问题
+
+**Q：提示 `no payload for Freefall x.y.z` 或版本不匹配？**
+
+当前汉化包只适配 Freefall **0.3.0**。如果你的原版是其他版本，请改装 0.3.0，或者等本仓库更新对应版本。脚本不会在版本不匹配时强行安装，避免把应用弄坏。
+
+**Q：提示没有写入权限？**
+
+可以给脚本加 `sudo` 再运行：`sudo ./install.sh`；或者把 Freefall 复制一份到你有权限的目录，再用 `--app` 指定路径。
+
+**Q：安装后 Freefall 自己更新了，中文不见了？**
+
+Freefall 自带的「检查更新」会下载官方新版并整包替换应用，汉化会随之失效。更新后重新运行 `./install.sh` 即可（前提是汉化包已经适配这个新版本）。
+
+**Q：会影响我的数据、模型设置或内置的「大脑」吗？**
+
+不会。脚本只替换主程序文件，并加入中文语言资源；原版自带的 Python 大脑、图标、模型配置等都会原样保留。
+
+**Q：安全吗？**
+
+安装脚本和汉化相关代码都放在这个仓库里，可以逐行查看。脚本只做这几件事：备份原版、替换主程序 `Contents/MacOS/Freefall`、复制中文资源、改一下 Info.plist 里的语言标记、用本机临时签名（ad-hoc）重新签名。全程不联网，也不会收集任何数据。
+
+**Q：为什么设置里没有「切换语言」？**
+
+这个项目的目标就是「原版直接变中文」，所以保持简单：安装后就是中文；英文就是还原回官方原版。
+
+**Q：汉化是谁做的？质量怎么样？**
+
+界面上的 780 多条文案都做了翻译和统一术语，动态拼接的提示（比如「数据发送至 xxx」「正在下载 42%」）也有对应的翻译规则；安装前可以运行 `./install.sh --help` 查看脚本说明。
+
+## 仓库里有什么
+
+| 路径 | 作用 |
+|---|---|
+| `install.sh` / `restore.sh` | 安装汉化 / 还原官方原版 |
+| `payload/0.3.0/` | 预编译好的汉化主程序与中文资源（对应 Freefall 0.3.0） |
+| `zh-cn/dicts/zh-Hans/` | 中文词典（英文原文 → 中文译文）和动态文案规则 |
+| `engine/`、`scripts/` | 维护者用的生成、审计与打包脚本（普通用户用不到） |
+
+## 给想自己构建的人
+
+需要 macOS 14+、Swift 6（Xcode 命令行工具）和 Python 3.11+，以及一份 Freefall 源码（默认放在本仓库旁边的 `../freefall`）：
+
+```sh
+./scripts/build_payload.sh
+```
+
+脚本会在 `.staging/` 里复制一份源码、注入翻译并编译，产物放到 `payload/<版本>/`，**不会改动 Freefall 源码仓库**。
+
+## 声明
+
+- Freefall 是 [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) 的开源项目，采用 MIT 许可证，版权归 Freefall contributors 所有。
+- 本仓库是第三方非官方汉化/增强项目，与 Freefall 官方无关；汉化版主程序作为 Freefall 的修改版，同样按 MIT 许可证提供，详见 [LICENSE](LICENSE)。
+- 本仓库不提供 Freefall 安装包，请从官方渠道下载原版。
