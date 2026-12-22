@@ -53,10 +53,11 @@
 ### 第 2 步：获取本汉化包
 
 ```sh
-git clone <本仓库地址>
+git clone https://github.com/CB257526/freefall-zh-cn.git
+cd freefall-zh-cn
 ```
 
-然后进入克隆出来的文件夹（文件夹名与仓库名一致）。不方便用 git 的话，也可以在仓库网页上点「Code → Download ZIP」，解压后进入解压出来的文件夹。
+不方便用 git 的话，也可以在 [仓库页面](https://github.com/CB257526/freefall-zh-cn) 点「Code → Download ZIP」，解压后进入解压出来的文件夹。
 
 ### 第 3 步：运行安装脚本
 
