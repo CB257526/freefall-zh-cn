@@ -115,17 +115,20 @@ def stage() -> dict:
     if not (app_src / "Sources").exists():
         raise SystemExit(f"error: not a Freefall repo: {repo}")
     staging = common.STAGING_DIR
-    if staging.exists():
-        shutil.rmtree(staging)
-    staging.mkdir(parents=True)
+    staging.mkdir(parents=True, exist_ok=True)
     app_dir = staging / "app"
 
     def ignore(_dir: str, names: list[str]) -> set[str]:
         return {n for n in names if n in ("build", ".build", ".DS_Store")}
 
-    shutil.copytree(app_src, app_dir, ignore=ignore)
+    # Reuse .staging/app so SwiftPM's .build cache survives re-injection.
+    # Every source/resource file is overwritten from the pristine repo copy;
+    # stale files are harmless and a clean rebuild can remove .staging manually.
+    shutil.copytree(app_src, app_dir, ignore=ignore, dirs_exist_ok=True)
     # bundle.sh reads ../src/freefall/model_picks.json
-    (staging / "src").symlink_to(repo / "src", target_is_directory=True)
+    src_link = staging / "src"
+    if not src_link.exists():
+        src_link.symlink_to(repo / "src", target_is_directory=True)
 
     # 1. engine
     l10n_dir = app_dir / "Sources/FreefallCore/L10n"

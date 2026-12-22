@@ -1,0 +1,5 @@
+"NSAccessibilityUsageDescription" = "Freefall 使用辅助功能替你按下按钮并在应用中输入，并在你触碰鼠标或键盘的那一刻立即停止。";
+"NSAppleEventsUsageDescription" = "当你要求时，Freefall 使用 Apple Events 控制你 Mac 上的应用。";
+"NSMicrophoneUsageDescription" = "当你按住说话快捷键时，Freefall 会进行聆听，以便你通过语音提出请求。";
+"NSScreenCaptureUsageDescription" = "Freefall 会查看你的屏幕，以便了解你所询问的内容并检查它自身的工作。";
+"NSSpeechRecognitionUsageDescription" = "当你的语音设置无法转写按住说话的内容时，Freefall 会使用本机上的 Apple 语音识别。不会为此发送任何内容。";

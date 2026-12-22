@@ -12,7 +12,6 @@ from __future__ import annotations
 import re
 
 import swift_text as st
-
 CALL_NAMES = ["Text", "Label", "Button", "LabeledContent"]
 DOT_CALL_NAMES = ["help", "accessibilityLabel", "accessibilityHint", "accessibilityValue"]
 
@@ -24,8 +23,6 @@ GLOBAL_SKIP = {
     "DiagnosticReport.contents", "page.absoluteString",
     "state.model", "state.provider", "state.privateApp", "state.sharedApp",
     "chosen.name", "m.name", "v.name", "cli.accountName", "e.text", "app",
-    "card.query.isEmpty ? \"Search\" : card.query", "card.result", "s.1", "s.2",
-    "query.isEmpty ? \"Search people\" : query", "result",
 }
 
 FILE_SKIP = {
@@ -35,8 +32,6 @@ FILE_SKIP = {
     "DrawOverlay.swift": {"text", "s", "t"},
     "BuddyViews.swift": {"shown"},
     "Overlay.swift": {"text", 'ink.text ?? ""'},
-    "DemoStage.swift": {"card.query.isEmpty ? \"Search\" : card.query", "card.result", "s.1", "s.2"},
-    "OnboardingArt.swift": {"query.isEmpty ? \"Search people\" : query", "result"},
 }
 
 # In these files the helper methods already translate their arguments (see patches.py).
@@ -62,11 +57,11 @@ def _should_wrap(expr: str, relpath: str, call_name: str) -> bool:
         return False
     if st.single_literal_arg(e):
         return False
-    # labeled argument like `action: ...` or `systemImage: ...`
-    parts, _, has_colon = st.split_top_level(e)
-    if has_colon:
+    # Labeled argument like `action: ...`, `verbatim: ...` (a ternary's `? :` is not a label)
+    if re.match(r"^[A-Za-z_][A-Za-z0-9_]*\s*:", e):
         return False
     # `Text(date, style:)` and other multi-arg Text initializers are not string text
+    parts, _, _ = st.split_top_level(e)
     if call_name == "Text" and len(parts) > 1:
         return False
     if e.startswith("."):
@@ -94,12 +89,10 @@ def wrap_swift(text: str, relpath: str) -> tuple[str, int]:
         if close_idx < 0:
             continue
         arg = text[open_idx + 1:close_idx]
-        parts, _, has_colon_first = st.split_top_level(arg)
+        parts, _, _ = st.split_top_level(arg)
         if not parts:
             continue
         first = parts[0]
-        if has_colon_first:
-            continue
         if not _should_wrap(first, name, cname):
             continue
         # For dot calls the whole argument is one expression; for named calls only

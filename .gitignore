@@ -3,4 +3,5 @@ build/
 __pycache__/
 *.pyc
 .DS_Store
+.workbuddy/
 zh-cn/inventory/audit-report.json

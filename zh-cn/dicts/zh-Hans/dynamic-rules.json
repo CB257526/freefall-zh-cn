@@ -1,3 +1,764 @@
 {
-  "rules": []
+  "rules": [
+    {
+      "id": "time-seconds-only",
+      "pattern": "^([0-9]+(?:\\.[0-9]+)?) s$",
+      "replacement": "$1 秒"
+    },
+    {
+      "id": "time-minutes-only",
+      "pattern": "^([0-9]+(?:\\.[0-9]+)?) min$",
+      "replacement": "$1 分钟"
+    },
+    {
+      "id": "time-hours-only",
+      "pattern": "^([0-9]+(?:\\.[0-9]+)?) h$",
+      "replacement": "$1 小时"
+    },
+    {
+      "id": "time-countdown-in-seconds",
+      "pattern": "\\bin ([0-9]+(?:\\.[0-9]+)?) s\\b",
+      "replacement": "$1 秒后"
+    },
+    {
+      "id": "onboarding-allowed-of-three",
+      "pattern": "([0-9]+) of 3 allowed",
+      "replacement": "已允许 $1/3"
+    },
+    {
+      "id": "onboarding-progress-percent",
+      "pattern": "^([0-9]+) percent$",
+      "replacement": "$1%"
+    },
+    {
+      "id": "history-waited-for-you",
+      "pattern": "waited ([0-9]+(?:\\.[0-9]+)?) s for you",
+      "replacement": "等你确认 $1 秒"
+    },
+    {
+      "id": "history-meta-waiting-fragment",
+      "pattern": ", ([0-9]+(?:\\.[0-9]+)?) s of it waiting for you",
+      "replacement": "，其中等你确认 $1 秒"
+    },
+    {
+      "id": "update-available-with-download",
+      "pattern": "^Freefall (.+?) is available \\(you have (.+?)\\)\\. Download\\?$",
+      "replacement": "Freefall $1 已发布（当前版本 $2）。是否下载？"
+    },
+    {
+      "id": "update-available-notice",
+      "pattern": "^Freefall (.+?) is available \\(you have (.+?)\\)\\.$",
+      "replacement": "Freefall $1 已发布（当前版本 $2）。"
+    },
+    {
+      "id": "update-downloaded-and-verified",
+      "pattern": "^Freefall (.+?) is downloaded and verified\\. Freefall quits and opens again\\.$",
+      "replacement": "Freefall $1 已下载并通过校验。Freefall 将退出并重新打开。"
+    },
+    {
+      "id": "update-rollback-brain-reason",
+      "pattern": "^Freefall (.+?)'s brain did not start twice in a row\\. Going back restores the version you ",
+      "replacement": "Freefall $1 的大脑连续两次启动失败。回退将恢复你"
+    },
+    {
+      "id": "update-rollback-had-before",
+      "pattern": "had before the update\\.",
+      "replacement": "更新前的版本。"
+    },
+    {
+      "id": "update-go-back-freefall-confirm",
+      "pattern": "^Go back to Freefall (.+?)\\?$",
+      "replacement": "回退到 Freefall $1？"
+    },
+    {
+      "id": "update-go-back-freefall-menu",
+      "pattern": "^Go back to Freefall (.+?)…$",
+      "replacement": "回退到 Freefall $1…"
+    },
+    {
+      "id": "update-go-back-version",
+      "pattern": "^Go back to ([0-9][0-9A-Za-z._\\- ]*)$",
+      "replacement": "回退到 $1"
+    },
+    {
+      "id": "update-keep-version",
+      "pattern": "^Keep ([0-9][0-9A-Za-z._\\- ]*)$",
+      "replacement": "保留 $1"
+    },
+    {
+      "id": "update-download-freefall-menu",
+      "pattern": "^Download Freefall (.+?)…$",
+      "replacement": "下载 Freefall $1…"
+    },
+    {
+      "id": "update-downloading-freefall-percent",
+      "pattern": "^Downloading Freefall (.+?)… (.+?)%$",
+      "replacement": "正在下载 Freefall $1… $2%"
+    },
+    {
+      "id": "update-restart-to-install",
+      "pattern": "^Restart to Install Freefall (.+?)…$",
+      "replacement": "重启以安装 Freefall $1…"
+    },
+    {
+      "id": "update-download-size-from-github",
+      "pattern": "([0-9]+(?:\\.[0-9]+)?(?:\\s*(?:bytes|KB|MB|GB))?) from GitHub\\. ",
+      "replacement": "来自 GitHub，大小 $1。"
+    },
+    {
+      "id": "update-signature-note",
+      "pattern": "Freefall checks its signature before anything is installed\\.",
+      "replacement": "Freefall 会在安装任何内容前校验签名。"
+    },
+    {
+      "id": "update-app-translocation-open",
+      "pattern": "macOS is running Freefall from a temporary copy\\. Move Freefall to Applications, open it ",
+      "replacement": "macOS 正在从临时副本运行 Freefall。请将 Freefall 移到“应用程序”文件夹并打开它"
+    },
+    {
+      "id": "update-app-translocation-check",
+      "pattern": "from there, then check again\\.",
+      "replacement": "，然后再次检查。"
+    },
+    {
+      "id": "update-adhoc-note-part1",
+      "pattern": "This build is not notarized\\. Freefall checked the signed update manifest and the ",
+      "replacement": "此版本未经过公证。Freefall 改为检查已签名的更新清单和"
+    },
+    {
+      "id": "update-adhoc-note-part2",
+      "pattern": "download's SHA-256 instead\\. After the restart, macOS will ask you to allow Screen Recording, ",
+      "replacement": "下载的 SHA-256。重启后，macOS 会再次要求你允许屏幕录制、"
+    },
+    {
+      "id": "update-adhoc-note-part3",
+      "pattern": "Accessibility and Microphone again\\.",
+      "replacement": "辅助功能和麦克风。"
+    },
+    {
+      "id": "statusbar-tooltip-hold-talk",
+      "pattern": "^(.+?)\\. Hold (.+?) to talk\\.$",
+      "replacement": "$1。按住 $2 说话。"
+    },
+    {
+      "id": "disclosure-sends-screen-voice-apptext",
+      "pattern": "^Freefall sends your screen, your voice and the text of the app you are using to (.+?), while it is running\\.",
+      "replacement": "Freefall 运行时会将你的屏幕、语音以及正在使用的应用文本发送至 $1。"
+    },
+    {
+      "id": "disclosure-sends-screen-apptext-voice-local",
+      "pattern": "^Freefall sends your screen and the text of the app you are using to (.+?), while it is running\\. Your voice stays on this Mac\\.",
+      "replacement": "Freefall 运行时会将你的屏幕以及正在使用的应用文本发送至 $1。你的语音只留在本机。"
+    },
+    {
+      "id": "disclosure-reads-local-only",
+      "pattern": "Freefall reads your screen, your voice and the text of the app you are using on this Mac only, while it is running\\.",
+      "replacement": "Freefall 运行时仅在本机读取你的屏幕、语音以及正在使用的应用文本。"
+    },
+    {
+      "id": "disclosure-new-recipients",
+      "pattern": "^New since you last agreed: (.+?)\\.$",
+      "replacement": "自你上次同意后新增：$1。"
+    },
+    {
+      "id": "disclosure-app-notes-recipient",
+      "pattern": "^Notes for one app go to (.+?) with requests while that app is the one Freefall works in or the one in front\\.$",
+      "replacement": "单个应用的备注会在该应用为 Freefall 操作对象或位于前台时，随请求发送至 $1。"
+    },
+    {
+      "id": "disclosure-memory-sent",
+      "pattern": " ?Memory is on: your requests also carry a short list of your recent tasks and stated preferences, kept only on this Mac in ~/\\.freefall\\.",
+      "replacement": "记忆已开启：你的请求还会附上一份最近任务和已说明偏好的简短列表，仅保存在本机的 ~/.freefall 中。"
+    },
+    {
+      "id": "disclosure-memory-local",
+      "pattern": " ?Memory is on: your recent tasks and stated preferences stay on this Mac in ~/\\.freefall\\.",
+      "replacement": "记忆已开启：你最近的任务和已说明的偏好只留在本机的 ~/.freefall 中。"
+    },
+    {
+      "id": "disclosure-voice-stays-suffix",
+      "pattern": "; your voice stays on this Mac",
+      "replacement": "；你的语音只留在本机"
+    },
+    {
+      "id": "disclosure-private-only-local",
+      "pattern": "Private: only (.+?), and it stays on this Mac$",
+      "replacement": "隐私模式：仅 $1，且只留在本机"
+    },
+    {
+      "id": "disclosure-private-shared-when-ask",
+      "pattern": "Private: (.+?) only, shared with (.+?) when you ask(.*)$",
+      "replacement": "隐私模式：仅 $1，仅在询问时共享给 $2$3"
+    },
+    {
+      "id": "disclosure-private-sending",
+      "pattern": "Private: sending only (.+?) to (.+?)(.*)$",
+      "replacement": "隐私模式：仅将 $1 发送至 $2$3"
+    },
+    {
+      "id": "disclosure-sending-screen-voice-apptext",
+      "pattern": "Sending your screen, voice and app text to (.+?)$",
+      "replacement": "正在将你的屏幕、语音和应用文本发送至 $1"
+    },
+    {
+      "id": "disclosure-sending-screen-apptext",
+      "pattern": "Sending your screen and app text to (.+?)(.*)$",
+      "replacement": "正在将你的屏幕和应用文本发送至 $1$2"
+    },
+    {
+      "id": "disclosure-shared-on-ask-screen-voice",
+      "pattern": "Shared with (.+?) when you ask: your screen, voice and app text$",
+      "replacement": "仅在询问时共享给 $1：你的屏幕、语音和应用文本"
+    },
+    {
+      "id": "disclosure-shared-on-ask-screen-apptext",
+      "pattern": "Shared with (.+?) when you ask: your screen and app text(.*)$",
+      "replacement": "仅在询问时共享给 $1：你的屏幕和应用文本$2"
+    },
+    {
+      "id": "disclosure-shared-on-ask",
+      "pattern": "Shared with (.+?) when you ask$",
+      "replacement": "仅在询问时共享给 $1"
+    },
+    {
+      "id": "disclosure-stays-on-this-mac",
+      "pattern": "^Stays on this Mac$",
+      "replacement": "只留在本机"
+    },
+    {
+      "id": "disclosure-menu-screen-arrow",
+      "pattern": "^Screen → (.+?)$",
+      "replacement": "屏幕 → $1"
+    },
+    {
+      "id": "buddy-state-listening",
+      "pattern": "[,，] Listening(?=[.。]|$)",
+      "replacement": "，正在听"
+    },
+    {
+      "id": "buddy-state-thinking",
+      "pattern": "[,，] Thinking(?=[.。]|$)",
+      "replacement": "，思考中"
+    },
+    {
+      "id": "buddy-state-working",
+      "pattern": "[,，] Working(?=[.。]|$)",
+      "replacement": "，处理中"
+    },
+    {
+      "id": "buddy-state-waiting",
+      "pattern": "[,，] Waiting for you(?=[.。]|$)",
+      "replacement": "，等你确认"
+    },
+    {
+      "id": "buddy-state-paused",
+      "pattern": "[,，] Paused(?=[.。]|$)",
+      "replacement": "，已暂停"
+    },
+    {
+      "id": "buddy-state-error",
+      "pattern": "[,，] Error(?=[.。]|$)",
+      "replacement": "，出错"
+    },
+    {
+      "id": "buddy-state-done",
+      "pattern": "[,，] Done(?=[.。]|$)",
+      "replacement": "，完成"
+    },
+    {
+      "id": "statusbar-not-sending",
+      "pattern": "^Freefall: hold (.+?) to talk\\. Not sending anything\\.$",
+      "replacement": "Freefall：按住 $1 说话。不会发送任何内容。"
+    },
+    {
+      "id": "overlay-wants-to-in-seconds",
+      "pattern": "^Freefall wants to (.+?) in (.+?) seconds$",
+      "replacement": "Freefall 将在 $2 秒后执行：$1"
+    },
+    {
+      "id": "statusbar-accessibility-label",
+      "pattern": "^Freefall[,，] ?([^.。]+)[.。] (.+?)$",
+      "replacement": "Freefall，$1。$2"
+    },
+    {
+      "id": "history-action-accessibility",
+      "pattern": "^Action ([0-9]+), (.+?), ([0-9]+(?:\\.[0-9]+)?) seconds: think ([0-9]+) milliseconds, act ([0-9]+)$",
+      "replacement": "步骤 $1：$2，耗时 $3 秒；思考 $4 毫秒，执行 $5 毫秒"
+    },
+    {
+      "id": "history-meta-line",
+      "pattern": "^(.+?) (.+?) · (.+?) · ([0-9]+) actions · ([0-9]+(?:\\.[0-9]+)?) s(.*)$",
+      "replacement": "$1 $2 · $3 · $4 步操作 · $5 秒$6"
+    },
+    {
+      "id": "history-meta-today",
+      "pattern": "^Today ([0-9])",
+      "replacement": "今天 $1"
+    },
+    {
+      "id": "history-meta-yesterday",
+      "pattern": "^Yesterday ([0-9])",
+      "replacement": "昨天 $1"
+    },
+    {
+      "id": "history-meta-mode-dry-run",
+      "pattern": " · Dry-run · ",
+      "replacement": " · 预演 · "
+    },
+    {
+      "id": "history-meta-mode-guide",
+      "pattern": " · Guide · ",
+      "replacement": " · 引导 · "
+    },
+    {
+      "id": "history-meta-mode-background",
+      "pattern": " · Background · ",
+      "replacement": " · 后台 · "
+    },
+    {
+      "id": "history-meta-mode-drive",
+      "pattern": " · Drive · ",
+      "replacement": " · 接管 · "
+    },
+    {
+      "id": "onboarding-done-in-ms",
+      "pattern": "^Done in ([0-9]+) ms: “(.+?)” became a scroll, with no model\\. Dry run, nothing moved\\.$",
+      "replacement": "完成（耗时 $1 毫秒）：“$2”变成了滚动操作，未使用模型。预演，未执行任何操作。"
+    },
+    {
+      "id": "onboarding-done-plain",
+      "pattern": "^Done: “(.+?)” became a scroll, with no model\\. Dry run, nothing moved\\.$",
+      "replacement": "完成：“$1”变成了滚动操作，未使用模型。预演，未执行任何操作。"
+    },
+    {
+      "id": "onboarding-checked-with-keychain",
+      "pattern": "^Checked with (.+?), then saved to the login Keychain, never to a file\\. Return does this\\.$",
+      "replacement": "已向 $1 验证，随后保存到登录钥匙串，绝不写入文件。按 Return 执行此操作。"
+    },
+    {
+      "id": "onboarding-asks-key-check",
+      "pattern": "^Asks (.+?) whether the key works \\(a free request, no screenshot\\), then saves it to the login Keychain$",
+      "replacement": "向 $1 请求验证密钥是否有效（免费请求，不发送截图），然后保存到登录钥匙串"
+    },
+    {
+      "id": "onboarding-get-key-at",
+      "pattern": "^Get one at (.+?)\\. Kept as (.+?) in your login Keychain\\.$",
+      "replacement": "可在 $1 获取。以 $2 为名称保存在你的登录钥匙串中。"
+    },
+    {
+      "id": "onboarding-saves-key-without-asking",
+      "pattern": "^Saves the key to the login Keychain without asking (.+?)$",
+      "replacement": "无需询问 $1，直接将密钥保存到登录钥匙串"
+    },
+    {
+      "id": "onboarding-model-id-default",
+      "pattern": "^The model id for (.+?)\\. The default is fine\\.$",
+      "replacement": "$1 的模型 ID。保持默认值即可。"
+    },
+    {
+      "id": "onboarding-data-goes-to",
+      "pattern": "^Data goes to (.+?)$",
+      "replacement": "数据发送至 $1"
+    },
+    {
+      "id": "onboarding-goes-to",
+      "pattern": "^Goes to (.+?)$",
+      "replacement": "前往 $1"
+    },
+    {
+      "id": "onboarding-see-it-work-quoted",
+      "pattern": "^See it work first: try “(.+?)”$",
+      "replacement": "先看看效果：试试“$1”"
+    },
+    {
+      "id": "onboarding-see-it-work-plain",
+      "pattern": "^See it work first: try (.+?)$",
+      "replacement": "先看看效果：试试 $1"
+    },
+    {
+      "id": "onboarding-try-quoted-again",
+      "pattern": "^Try “(.+?)” again$",
+      "replacement": "再次试试“$1”"
+    },
+    {
+      "id": "onboarding-paste-new-key",
+      "pattern": "^Paste a new (.+?) key$",
+      "replacement": "粘贴新的 $1 密钥"
+    },
+    {
+      "id": "onboarding-paste-your-key",
+      "pattern": "^Paste your (.+?) key$",
+      "replacement": "粘贴你的 $1 密钥"
+    },
+    {
+      "id": "perm-name-screen-recording",
+      "pattern": "^Screen Recording(?=: )",
+      "replacement": "屏幕录制"
+    },
+    {
+      "id": "perm-name-accessibility",
+      "pattern": "^Accessibility(?=: )",
+      "replacement": "辅助功能"
+    },
+    {
+      "id": "perm-name-microphone",
+      "pattern": "^Microphone(?=: )",
+      "replacement": "麦克风"
+    },
+    {
+      "id": "perm-name-input-monitoring",
+      "pattern": "^Input Monitoring(?=: )",
+      "replacement": "输入监控"
+    },
+    {
+      "id": "perm-status-allowed",
+      "pattern": "^(.+?): allowed$",
+      "replacement": "$1：已允许"
+    },
+    {
+      "id": "perm-status-not-allowed-yet",
+      "pattern": "^(.+?): not allowed yet$",
+      "replacement": "$1：尚未允许"
+    },
+    {
+      "id": "perm-allow-screen-recording",
+      "pattern": "^Allow Screen Recording$",
+      "replacement": "允许屏幕录制"
+    },
+    {
+      "id": "perm-allow-accessibility",
+      "pattern": "^Allow Accessibility$",
+      "replacement": "允许辅助功能"
+    },
+    {
+      "id": "perm-allow-microphone",
+      "pattern": "^Allow Microphone$",
+      "replacement": "允许麦克风"
+    },
+    {
+      "id": "perm-allow-input-monitoring",
+      "pattern": "^Allow Input Monitoring$",
+      "replacement": "允许输入监控"
+    },
+    {
+      "id": "perm-open-system-settings-for",
+      "pattern": "^Open System Settings for (.+?)$",
+      "replacement": "打开 $1 的系统设置"
+    },
+    {
+      "id": "perm-opens-privacy-security",
+      "pattern": "^Opens Privacy & Security > (.+?)\\. Turn on Freefall there\\.$",
+      "replacement": "打开“隐私与安全性 > $1”。请在那里开启 Freefall。"
+    },
+    {
+      "id": "onboarding-step-named",
+      "pattern": "^Step ([0-9]+) of ([0-9]+): (.+?)$",
+      "replacement": "第 $1 步（共 $2 步）：$3"
+    },
+    {
+      "id": "onboarding-keeps-defaults-goes",
+      "pattern": "^Keeps the defaults and goes to (.+?)$",
+      "replacement": "保留默认设置并前往 $1"
+    },
+    {
+      "id": "onboarding-or-try-quoted",
+      "pattern": "^Or try “(.+?)” on your screen$",
+      "replacement": "或在你的屏幕上试试“$1”"
+    },
+    {
+      "id": "onboarding-try-on-screen",
+      "pattern": "^Try (.+?) on your screen$",
+      "replacement": "在你的屏幕上试试 $1"
+    },
+    {
+      "id": "onboarding-planned-steps",
+      "pattern": "^Planned ([0-9]+) steps?\\. Nothing was clicked\\.$",
+      "replacement": "已规划 $1 个步骤。未点击任何内容。"
+    },
+    {
+      "id": "onboarding-press-to-open",
+      "pattern": "^Press (.+?) to open Freefall from any app, even when its menu-bar icon is hidden\\.$",
+      "replacement": "按 $1 可从任意应用打开 Freefall，即使其菜单栏图标已隐藏。"
+    },
+    {
+      "id": "voice-downloading-percent",
+      "pattern": "^Downloading ([0-9]+)%$",
+      "replacement": "正在下载 $1%"
+    },
+    {
+      "id": "voice-recommended-size",
+      "pattern": "^Recommended · (.+?)$",
+      "replacement": "推荐 · $1"
+    },
+    {
+      "id": "voice-model-in-use",
+      "pattern": "^([A-Za-z0-9_.:/\\- ]{1,50}): in use$",
+      "replacement": "$1：使用中"
+    },
+    {
+      "id": "voice-download-model",
+      "pattern": "^Download ([A-Za-z0-9_.:/\\- ]{1,60})$",
+      "replacement": "下载 $1"
+    },
+    {
+      "id": "voice-use-model",
+      "pattern": "^Use (Whisper [A-Za-z0-9 ]+|Parakeet v3|Canary 180M Flash|Cloud|Local)$",
+      "replacement": "使用 $1"
+    },
+    {
+      "id": "voice-downloads-once-huggingface",
+      "pattern": "^Downloads (.+?) once from Hugging Face, checks every file, then keeps your voice on this Mac$",
+      "replacement": "仅从 Hugging Face 下载一次 $1，校验每个文件，随后将你的语音保留在本机"
+    },
+    {
+      "id": "voice-hold-to-talk-settings",
+      "pattern": "^Hold (.+?) to talk, in any app\\. Change it in Settings > Shortcuts\\.$",
+      "replacement": "在任意应用中按住 $1 说话。可在“设置 > 快捷键”中更改。"
+    },
+    {
+      "id": "voice-stops-download",
+      "pattern": "^Stops the (.+?) download\\. Nothing half-downloaded is kept\\.$",
+      "replacement": "停止下载 $1。不会保留未下载完成的文件。"
+    },
+    {
+      "id": "settings-system-privacy-path",
+      "pattern": "System Settings > Privacy & Security",
+      "replacement": "系统设置 > 隐私与安全性"
+    },
+    {
+      "id": "shortcut-used-by-another-app",
+      "pattern": "^(.+?) is already used by another app\\. Pick another shortcut\\.$",
+      "replacement": "$1 已被其他应用占用。请换一组快捷键。"
+    },
+    {
+      "id": "shortcut-also-switches-input",
+      "pattern": "^(.+?) also switches the keyboard input source on this Mac\\. Pick another shortcut, for example (.+?)\\.$",
+      "replacement": "$1 还会切换本机键盘输入法。请换一组快捷键，例如 $2。"
+    },
+    {
+      "id": "shortcut-moved-note",
+      "pattern": "^Your talk shortcut is now (.+?)\\. macOS uses (.+?) to switch the keyboard input source on this Mac\\. Change it in Settings > Shortcuts\\.$",
+      "replacement": "你的说话快捷键已改为 $1。macOS 使用 $2 切换本机键盘输入法。请在“设置 > 快捷键”中更改。"
+    },
+    {
+      "id": "shortcut-already-freefall",
+      "pattern": "^(.+?) is already a Freefall shortcut\\. Each one needs its own keys\\.$",
+      "replacement": "$1 已是 Freefall 的快捷键。每个快捷键必须使用不同的按键组合。"
+    },
+    {
+      "id": "shortcut-used-by-macos",
+      "pattern": "^(.+?) is used by macOS for (.+?)\\.$",
+      "replacement": "$1 已被 macOS 用于 $2。"
+    },
+    {
+      "id": "provider-needs-key",
+      "pattern": "^(.+?) needs a key before it can work\\.$",
+      "replacement": "$1 需要先配置 API 密钥才能使用。"
+    },
+    {
+      "id": "codex-sign-in-exit",
+      "pattern": "^Codex could not finish signing in \\(exit (.+?)\\)\\. Try again\\.$",
+      "replacement": "Codex 未能完成登录（退出码 $1）。请重试。"
+    },
+    {
+      "id": "update-wrong-app-id",
+      "pattern": "^The downloaded app is not Freefall \\((.+?)\\), so it was not installed\\.$",
+      "replacement": "下载的应用不是 Freefall（$1），因此未安装。"
+    },
+    {
+      "id": "update-wrong-version",
+      "pattern": "^The downloaded app is version (.+?), not (.+?), so it was not installed\\.$",
+      "replacement": "下载的应用版本为 $1，而非 $2，因此未安装。"
+    },
+    {
+      "id": "update-disk-image-open-failed",
+      "pattern": "^The downloaded disk image could not be opened \\(hdiutil (.+?)\\)\\.$",
+      "replacement": "无法打开下载的磁盘映像（hdiutil $1）。"
+    },
+    {
+      "id": "update-not-newer-refused",
+      "pattern": "^The update would not be newer than (.+?), so it was refused\\.$",
+      "replacement": "该更新版本不新于 $1，因此已拒绝安装。"
+    },
+    {
+      "id": "settings-brain-already-running",
+      "pattern": "^Using the brain already running at (.+?)\\.$",
+      "replacement": "正在使用已在 $1 运行的大脑。"
+    },
+    {
+      "id": "settings-foreign-brain-prefix",
+      "pattern": "^A Freefall brain this app did not start is using (.+?), so Freefall did not connect to it\\. ",
+      "replacement": "一个并非由此应用启动的 Freefall 大脑正在使用 $1，因此 Freefall 未连接到它。"
+    },
+    {
+      "id": "settings-quit-that-brain",
+      "pattern": "Quit that brain, or to use a brain you started yourself, turn off Start the brain automatically ",
+      "replacement": "请退出该大脑；若要使用自己启动的大脑，请关闭“自动启动大脑”"
+    },
+    {
+      "id": "settings-or-set-another-port",
+      "pattern": "or set another port in Settings > Brain\\.",
+      "replacement": "或在“设置 > 大脑”中更换端口。"
+    },
+    {
+      "id": "settings-in-brain-pane",
+      "pattern": "in Settings > Brain\\.",
+      "replacement": "（设置 > 大脑）。"
+    },
+    {
+      "id": "settings-ports-taken-prefix",
+      "pattern": "^Port (.+?) and the next (.+?) are used by other programs \\(not a Freefall brain\\), so Freefall's brain ",
+      "replacement": "端口 $1 及后续 $2 个端口被其他程序（非 Freefall 大脑）占用，因此 Freefall 的大脑"
+    },
+    {
+      "id": "settings-ports-taken-could-not-start",
+      "pattern": "could not start\\. Quit one of them \\(to see which: lsof -nP -iTCP:([0-9]+) -sTCP:LISTEN\\), ",
+      "replacement": "无法启动。请退出其中一个（可用 lsof -nP -iTCP:$1 -sTCP:LISTEN 查看），"
+    },
+    {
+      "id": "settings-port-taken-by-other",
+      "pattern": "^Port (.+?) is taken by another program\\. Quit it, or change the brain URL in Settings\\.$",
+      "replacement": "端口 $1 已被其他程序占用。请退出该程序，或在“设置”中更改大脑 URL。"
+    },
+    {
+      "id": "settings-ollama-pull-prefix",
+      "pattern": "Ollama on this Mac\\. No key, no cloud\\. Install Ollama, then run ollama pull (.+?) once in ",
+      "replacement": "本机 Ollama：无需密钥，也不使用云端。请安装 Ollama，然后在终端运行一次 ollama pull $1"
+    },
+    {
+      "id": "settings-ollama-pull-with-size",
+      "pattern": "Terminal \\(a ([0-9.]+ [A-Z]+) download\\)\\. Freefall never downloads it for you\\.",
+      "replacement": "（约 $1 下载量）。Freefall 绝不会替你下载它。"
+    },
+    {
+      "id": "settings-onboarding-step",
+      "pattern": "^Step ([0-9]+) of ([0-9]+)$",
+      "replacement": "第 $1 步（共 $2 步）"
+    },
+    {
+      "id": "settings-remove-all-notes",
+      "pattern": "^Remove all notes for (.+?)\\?$",
+      "replacement": "确定删除 $1 的所有备注？"
+    },
+    {
+      "id": "settings-about-version",
+      "pattern": "^Version (.+?)\\. Open source, model-agnostic\\.$",
+      "replacement": "版本 $1。开源、模型无关。"
+    },
+    {
+      "id": "settings-voice-model-picked",
+      "pattern": "^(.+?) is picked below, in Speech recognition\\. Live mode stays off while it is, even with this switch off\\.$",
+      "replacement": "下面已选择 $1，位于“语音识别”。只要仍选择它，即使关闭此开关，实时模式也会保持关闭。"
+    },
+    {
+      "id": "settings-voice-local-whisper",
+      "pattern": "Your speech is turned into text by a Whisper server on this Mac \\((.+?)\\), never sent to a cloud service\\. The text of your request still goes to the model you picked\\. Live mode stays off while this is on, because it streams your voice to its model\\. Set up the server once: the README section Voice that stays on your Mac\\.",
+      "replacement": "你的语音由本机 Whisper 服务器（$1）转为文字，绝不会发送到云服务。请求文本仍会发送给你所选的模型。开启此项时实时模式会保持关闭，因为它会将你的语音发送给其模型。只需配置一次服务器：参见 README 中“Voice that stays on your Mac”一节。"
+    },
+    {
+      "id": "settings-microphone-off-prefix",
+      "pattern": "^Freefall cannot hear you: the microphone is off for Freefall\\. Open ",
+      "replacement": "Freefall 无法听到你的声音：Freefall 的麦克风权限已关闭。请打开 "
+    },
+    {
+      "id": "settings-microphone-turn-on",
+      "pattern": "Microphone and turn on Freefall, or type your request instead\\.",
+      "replacement": "麦克风，开启 Freefall，或直接输入请求。"
+    },
+    {
+      "id": "settings-screen-recording-off-prefix",
+      "pattern": "^Freefall cannot see the screen: Screen Recording is off for Freefall\\. Open ",
+      "replacement": "Freefall 无法看到屏幕：Freefall 的屏幕录制权限已关闭。请打开 "
+    },
+    {
+      "id": "settings-screen-audio-recording-turn-on",
+      "pattern": "Screen & System Audio Recording, turn on Freefall \\(not your terminal\\), then quit and reopen Freefall\\. ",
+      "replacement": "屏幕与系统音频录制，开启 Freefall（而非你的终端），然后退出并重新打开 Freefall。"
+    },
+    {
+      "id": "settings-if-on-remove-add",
+      "pattern": "If it is already on, remove Freefall with - and add this copy with \\+",
+      "replacement": "如果已经开启，请用 - 移除 Freefall，再用 + 添加当前副本"
+    },
+    {
+      "id": "settings-cannot-read-apps-prefix",
+      "pattern": "^Freefall cannot read or use other apps: (.+?) is off for Freefall, so no screen is sent ",
+      "replacement": "Freefall 无法读取或使用其他应用：$1 的权限已对 Freefall 关闭，因此不会发送屏幕画面"
+    },
+    {
+      "id": "settings-nothing-clicked-open-control",
+      "pattern": "and nothing is clicked or typed\\. Open (.+?) > (.+?), turn on Freefall ",
+      "replacement": "，也不会点击或输入任何内容。请打开 $1 > $2，开启 Freefall"
+    },
+    {
+      "id": "settings-not-terminal-toggle",
+      "pattern": "\\(not your terminal\\)\\. If it is already on, turn it off and on again, or remove Freefall with - ",
+      "replacement": "（而非你的终端）。如果已经开启，请先关闭再重新开启，或用 - 移除 Freefall，"
+    },
+    {
+      "id": "settings-stale-grant-prefix",
+      "pattern": "Already on for Freefall in System Settings\\? macOS can keep the entry of an older copy after an ",
+      "replacement": "在“系统设置”中已为 Freefall 开启？macOS 可能会在应用"
+    },
+    {
+      "id": "settings-stale-grant-in-apps",
+      "pattern": "update or a rebuild\\. In (.+?), select Freefall, remove it with \\-, ",
+      "replacement": "更新或重新构建后仍保留旧副本的权限记录。在 $1 中选中 Freefall，用 - 移除，"
+    },
+    {
+      "id": "settings-stale-grant-add-copy",
+      "pattern": "add this copy with \\+, then quit and reopen Freefall\\.",
+      "replacement": "再用 + 添加当前副本，然后退出并重新打开 Freefall。"
+    },
+    {
+      "id": "settings-and-add-this-copy",
+      "pattern": "and add this copy with \\+",
+      "replacement": "再用 + 添加当前副本"
+    },
+    {
+      "id": "companion-model-picked-live-off",
+      "pattern": "^(.+?) is picked: Live is off$",
+      "replacement": "已选择 $1：实时模式已关闭"
+    },
+    {
+      "id": "companion-brain-unreachable-tries",
+      "pattern": "^Freefall could not reach the brain after ([0-9]+) tries$",
+      "replacement": "Freefall 在尝试 $1 次后仍无法连接大脑"
+    },
+    {
+      "id": "companion-choose-cloud-for-live",
+      "pattern": "^To use Live, choose Cloud instead of (.+?) in Settings > Voice > Speech recognition\\.$",
+      "replacement": "要使用实时模式，请在“设置 > 语音 > 语音识别”中选择 Cloud，而非 $1。"
+    },
+    {
+      "id": "companion-reconnecting-fragment",
+      "pattern": "\\. It is reconnecting by itself \\(try (.+?) of (.+?)\\)\\. Nothing runs until it is back\\.",
+      "replacement": "。它正在自动重连（第 $1 次，共 $2 次）。在恢复连接前不会执行任何任务。"
+    },
+    {
+      "id": "runtime-port-moved-prefix",
+      "pattern": "^Port (.+?) is used by another program \\(not a Freefall brain\\), so Freefall's brain ",
+      "replacement": "端口 $1 被其他程序（非 Freefall 大脑）占用，因此 Freefall 的大脑"
+    },
+    {
+      "id": "runtime-port-moved-listens",
+      "pattern": "listens on ([0-9]+) this time\\.",
+      "replacement": "本次改用 $1 监听。"
+    },
+    {
+      "id": "popover-provider-needs-key-paste",
+      "pattern": "^(.+?) needs a key\\. Paste it in Settings > Models\\.$",
+      "replacement": "$1 需要 API 密钥。请在“设置 > 模型”中填入。"
+    },
+    {
+      "id": "onboarding-only-app",
+      "pattern": "^Only (.+)$",
+      "replacement": "仅 $1"
+    },
+    {
+      "id": "voice-model-on-this-mac",
+      "pattern": "^(.+) \\(on this Mac\\)$",
+      "replacement": "$1（本机）"
+    }
+  ]
 }

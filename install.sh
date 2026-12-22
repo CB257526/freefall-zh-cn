@@ -23,6 +23,12 @@ while [ $# -gt 0 ]; do
   esac
 done
 
+# Convenience: if the default path is missing, try ~/Applications too.
+if [ -z "${FREEFALL_APP:-}" ] && [ "$APP" = "/Applications/Freefall.app" ] && [ ! -d "$APP" ] \
+   && [ -d "$HOME/Applications/Freefall.app" ]; then
+  APP="$HOME/Applications/Freefall.app"
+fi
+
 [ "$(uname -s)" = Darwin ] || { echo "error: Freefall runs on macOS only." >&2; exit 1; }
 [ "$(uname -m)" = arm64 ] || { echo "error: Freefall supports Apple silicon (arm64) only." >&2; exit 1; }
 [ -d "$APP" ] || { echo "error: Freefall.app not found at $APP (use --app /path/Freefall.app)." >&2; exit 1; }
@@ -96,10 +102,21 @@ $PB -c 'Add :CFBundleLocalizations:0 string zh-Hans' "$APP/Contents/Info.plist"
 plutil -lint "$APP/Contents/Info.plist" >/dev/null
 
 echo "==> Re-signing (ad-hoc, hardened runtime)"
-if [ -f "$PAYLOAD/Freefall.entitlements" ]; then
-  codesign --force --options runtime --entitlements "$PAYLOAD/Freefall.entitlements" --sign - "$APP"
-else
-  codesign --force --options runtime --sign - "$APP"
+resign() {
+  if [ -f "$PAYLOAD/Freefall.entitlements" ]; then
+    codesign --force "$@" --options runtime --entitlements "$PAYLOAD/Freefall.entitlements" --sign - "$APP"
+  else
+    codesign --force "$@" --options runtime --sign - "$APP"
+  fi
+}
+if ! resign; then
+  echo "warning: standard re-sign failed; retrying with --deep..." >&2
+  if ! resign --deep; then
+    echo "error: re-sign failed; restoring the original app from $APP.orig" >&2
+    rm -rf "$APP"
+    ditto "$APP.orig" "$APP"
+    exit 1
+  fi
 fi
 codesign --verify --strict "$APP"
 xattr -dr com.apple.quarantine "$APP" >/dev/null 2>&1 || true

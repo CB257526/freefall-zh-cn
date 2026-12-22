@@ -91,6 +91,17 @@ ALLOW_SAME = {
     "JSON", "HTTP", "HTTPS", "AI", "ID", "macOS", "iOS", "Windows", "Linux", "Esc", "Return",
     "Space", "Tab", "Shift", "Control", "Command", "Option", "Fn", "OK", "Live", "Mode",
     "Model", "History", "Settings", "On", "Off", "See", "Send", "Think", "Act", "App", "Check",
+    # Company / provider / model names and technical strings that stay as-is.
+    "Alibaba Cloud", "Amazon", "Cohere", "Google", "Groq", "LM Studio", "Meta", "Microsoft",
+    "Mistral", "Moonshot AI", "Nemotron", "Vercel", "Zhipu AI",
+    "Canary 180M Flash", "Parakeet v3", "Whisper Small", "Whisper Turbo",
+    # Key names / shortcuts / technical fragments.
+    "Esc Esc", "⌃ control", "Delete", "End", "Fwd Delete", "Home", "Page Down", "Page Up",
+    "cmd+,", "cmd+`", "Errno 48",
+    "Library/Application Support/Freefall/readiness.json",
+    "anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.13]",
+    "freefall owner app", "freefall owner brain",
+    'while kill -0 "$1" 2>/dev/null; do sleep 0.2; done; /usr/bin/open "$2"',
 }
 
 PLACEHOLDER_RE = re.compile(r"%(?:@|lld|ld|d|lf|\.\d+f|\.\d+lf|s|@)")

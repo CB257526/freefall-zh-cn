@@ -1,0 +1,23 @@
+{
+  "API keys": "API 密钥",
+  "Brain": "大脑",
+  "Cancel": "取消",
+  "Check again": "再次检查",
+  "Connected": "已连接",
+  "Finish signing in on the page Codex opened in your browser.": "在 Codex 于你的浏览器中打开的页面上完成登录。",
+  "Key": "密钥",
+  "Keys stay in your login Keychain. Freefall hands the selected model's key (and the OpenAI key, for voice) only to the brain it starts on this Mac, as that process's environment: never over the network, never to files or logs. Saving a key or changing the model restarts that brain. A brain you start yourself, or a remote one, uses its own environment.": "密钥保存在你的登录钥匙串中。Freefall 只会把所选模型的密钥（以及用于语音的 OpenAI 密钥）交给它在本机启动的大脑，作为该进程的环境变量：绝不通过网络传输，绝不写入文件或日志。保存密钥或更改模型会重启该大脑。你自己启动的大脑或远程大脑则使用其自身的环境。",
+  "No page opened? Open the sign-in page": "没有打开页面？打开登录页面",
+  "Paste the key": "粘贴密钥",
+  "Provider and model": "服务商和模型",
+  "Runs codex login for you, then switches Freefall to your ChatGPT plan. Codex opens its sign-in page and keeps its own sign-in; Freefall never sees it.": "为你运行 codex login，然后将 Freefall 切换到你的 ChatGPT 计划。Codex 会打开自己的登录页面并保留自己的登录状态；Freefall 永远看不到它。",
+  "Save": "保存",
+  "Saved in Keychain": "已保存在钥匙串中",
+  "Sign in with ChatGPT": "使用 ChatGPT 登录",
+  "Sign-in cancelled.": "登录已取消。",
+  "Start the brain automatically": "自动启动大脑",
+  "The Codex CLI is not installed. Install it (github.com/openai/codex), then sign in here.": "未安装 Codex CLI。安装它（github.com/openai/codex），然后在此登录。",
+  "Try again": "重试",
+  "Use my ChatGPT plan": "使用我的 ChatGPT 计划",
+  "When nothing answers at a local brain URL, Freefall starts one with your model and keys.": "当本地大脑 URL 没有响应时，Freefall 会使用你的模型和密钥启动一个。"
+}

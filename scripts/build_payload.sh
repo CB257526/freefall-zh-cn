@@ -26,6 +26,11 @@ ARCH="$(uname -m)"
 echo "    upstream version: $VERSION ($ARCH)"
 
 echo "==> [2/4] build injected app with the upstream bundle.sh"
+# Keep SwiftPM's .build cache, but move the previous app bundle aside so
+# bundle.sh never has to bulk-delete an existing Freefall.app.
+if [ -d "$APP_STAGE/build" ]; then
+  mv "$APP_STAGE/build" "$STAGE/previous-build-$(date +%s)"
+fi
 (
   cd "$APP_STAGE"
   FREEFALL_L10N_RESOURCES="$STAGE/resources" \
@@ -41,7 +46,10 @@ BUILT="$APP_STAGE/build/Freefall.app"
 
 echo "==> [3/4] package payload/$VERSION"
 OUT="$ROOT/payload/$VERSION"
-rm -rf "$OUT"
+if [ -d "$OUT" ]; then
+  mkdir -p "$STAGE"
+  mv "$OUT" "$STAGE/previous-payload-$VERSION-$(date +%s)"
+fi
 mkdir -p "$OUT"
 cp "$BUILT/Contents/MacOS/Freefall" "$OUT/Freefall"
 chmod +x "$OUT/Freefall"

@@ -2,10 +2,10 @@
 
 给开源项目 [Freefall](../freefall) 做**外挂式增强**的独立项目：不改原仓库源码，通过“预编译 payload + 补丁式安装”的方式，把增强后的主程序替换进用户已安装的官方 `Freefall.app`。当前第一个（也是唯一一个）增强是 **简体中文汉化（zh-Hans）**。
 
-> 当前状态：**框架已搭好，翻译尚未开始**。
-> - 运行时引擎、锚点补丁、动态文案包装、词典分片、提取/审计/打包/安装/还原脚本已就绪；
-> - 词典目前是英文占位（key = value），等翻译 AI 填充；
-> - `payload/` 里还没有编译产物（按要求未编译）；翻译完成后由维护者运行 `./scripts/build_payload.sh` 生成。
+> 当前状态：**简体中文翻译已完成并通过审计；payload 已编译（`payload/0.3.0/`，约 10 MB）**。
+> - 运行时引擎、锚点补丁、动态文案包装、词典分片、提取/审计/打包/安装/还原脚本均已验证；
+> - `python3 scripts/audit.py --strict --anchors` 通过（781 键全部有中文、152 条动态规则、25 个锚点 + 16 个文件 132 处动态包装）；
+> - 已用本地 `Freefall.app` 临时副本验证：`install.sh` 安装、重签名、`restore.sh` 还原，以及 `--render-onboarding` 中文界面渲染（`--shot settings/popover/history/onboarding/disclosure` 均正常启动退出）。
 
 ## 它是什么、怎么工作
 
@@ -71,14 +71,15 @@ python3 scripts/audit.py --anchors
 
 默认假设 Freefall 源码在 `../freefall`（即 `/Users/cb/Desktop/test2/freefall`），可用 `FREEFALL_REPO=/path/to/freefall` 或 `--repo` 覆盖。
 
-## 当前进度（框架完成时）
+## 当前进度
 
 - 提取清单：**781 个唯一键**（literal 195 / dynamic 581 / plist 5）+ **167 条动态模板**；
-- 锚点：25 个手工锚点 + 15 个文件里的 107 处动态文本自动包装；
-- 词典：已按 21 个分片 + `info-plist.json` 预填英文占位（key = value），翻译 AI 直接改 value 即可；
-- 未完成：中文翻译、动态规则 `dynamic-rules.json`（当前为空）、payload 编译。
+- 翻译：781 键全部完成，`dynamic-rules.json` **152 条规则**；`audit.py --strict --anchors` 通过；
+- 锚点：25 个手工锚点 + 16 个文件里的 132 处动态文本自动包装；
+- 构建：`payload/0.3.0/` 已生成（`Freefall` 主程序 10 MB + `zh-Hans.lproj` + `i18n/zh-Hans` + entitlements + `version.json`）；
+- 验证：本地副本安装/还原/重签名通过；引导页全部页面 `--render-onboarding` 中文渲染已核对；`--shot` 各窗口正常启动。
 
-翻译请从 [`zh-cn/HANDOFF.md`](zh-cn/HANDOFF.md) 开始。
+翻译规范与交接说明仍保留在 [`zh-cn/HANDOFF.md`](zh-cn/HANDOFF.md)。
 
 ## 上游更新时
 

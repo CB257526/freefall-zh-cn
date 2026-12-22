@@ -1,10 +1,10 @@
 {
-  "Do it now": "Do it now",
-  "Freefall wants to %@ in %@ seconds": "Freefall wants to %@ in %@ seconds",
-  "Freefall was posting input": "Freefall was posting input",
-  "Freefall, %@": "Freefall, %@",
-  "Now": "Now",
-  "Waiting for you": "Waiting for you",
-  "accessibility action": "accessibility action",
-  "the event was posted by Freefall": "the event was posted by Freefall"
+  "Do it now": "立即执行",
+  "Freefall wants to %@ in %@ seconds": "Freefall 想要%@（%@ 秒后）",
+  "Freefall was posting input": "Freefall 当时正在发出输入事件",
+  "Freefall, %@": "Freefall，%@",
+  "Now": "现在",
+  "Waiting for you": "等你确认",
+  "accessibility action": "辅助功能操作",
+  "the event was posted by Freefall": "该事件由 Freefall 发出"
 }
