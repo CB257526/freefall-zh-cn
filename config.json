@@ -1,0 +1,18 @@
+{
+  "project": "freefall-enhance",
+  "project_version": "0.1.0",
+  "purpose": "External enhancement pipeline for Freefall; current enhancement: Simplified Chinese localization (zh-Hans).",
+  "upstream": {
+    "name": "Freefall",
+    "repo": "walidboulanouar/freefall",
+    "local_default": "../freefall",
+    "supported_version": "0.3.0",
+    "bundle_id": "ai.freefall.app",
+    "min_macos": "14.0",
+    "arch": "arm64"
+  },
+  "languages": ["zh-Hans"],
+  "default_language": "zh-Hans",
+  "payload_dir": "payload",
+  "install_mode": "prebuilt-payload-patch-installed-app"
+}

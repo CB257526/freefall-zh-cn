@@ -1,0 +1,57 @@
+name: build-payload
+
+# Optional CI skeleton: rebuilds the zh-Hans payload against a pinned upstream
+# Freefall commit. Requires the translation to be complete (audit --strict).
+on:
+  workflow_dispatch:
+    inputs:
+      upstream_ref:
+        description: "Freefall commit, tag or branch"
+        required: true
+        default: "main"
+  release:
+    types: [published]
+
+jobs:
+  build-payload:
+    runs-on: macos-14
+    steps:
+      - name: Checkout enhancement project
+        uses: actions/checkout@v4
+        with:
+          path: freefall-enhance
+
+      - name: Checkout upstream Freefall
+        uses: actions/checkout@v4
+        with:
+          repository: walidboulanouar/freefall
+          ref: ${{ github.event.inputs.upstream_ref || github.ref_name }}
+          path: freefall
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Static audit (translation must be complete)
+        working-directory: freefall-enhance
+        env:
+          FREEFALL_REPO: ${{ github.workspace }}/freefall
+        run: |
+          python3 scripts/audit.py --strict --anchors
+
+      - name: Build payload
+        working-directory: freefall-enhance
+        env:
+          FREEFALL_REPO: ${{ github.workspace }}/freefall
+          FREEFALL_SIGNING: adhoc
+          FREEFALL_CONFIG: release
+        run: |
+          ./scripts/build_payload.sh
+
+      - name: Upload payload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: freefall-zh-hans-payload
+          path: freefall-enhance/payload/*/
+          if-no-files-found: error

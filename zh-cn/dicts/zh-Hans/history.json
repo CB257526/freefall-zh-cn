@@ -1,0 +1,19 @@
+{
+  "%.2f s": "%.2f s",
+  "Act": "Act",
+  "Action %@, %@, %@ seconds: think %@ milliseconds, act %@": "Action %@, %@, %@ seconds: think %@ milliseconds, act %@",
+  "Check": "Check",
+  "Copy log": "Copy log",
+  "Earlier": "Earlier",
+  "No tasks match your search": "No tasks match your search",
+  "No tasks yet": "No tasks yet",
+  "Replay in Dry-run": "Replay in Dry-run",
+  "Search tasks": "Search tasks",
+  "See": "See",
+  "Send": "Send",
+  "Think": "Think",
+  "Today": "Today",
+  "Waited for you": "Waited for you",
+  "Yesterday": "Yesterday",
+  "waited %.1f s for you": "waited %.1f s for you"
+}

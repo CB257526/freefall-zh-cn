@@ -1,0 +1,6 @@
+.staging/
+build/
+__pycache__/
+*.pyc
+.DS_Store
+zh-cn/inventory/audit-report.json

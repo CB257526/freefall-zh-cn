@@ -1,0 +1,2207 @@
+{
+  "templates": [
+    {
+      "example_source": "\\(ByteCountFormatter.string(fromByteCount: o.asset.size, countStyle: .file)) from GitHub. ",
+      "pattern": "^(.+?)\\ from\\ GitHub\\.\\ $",
+      "raw_template": "\\(ByteCountFormatter.string(fromByteCount: o.asset.size, countStyle: .file)) from GitHub. ",
+      "shard": "appkit-menus-alerts.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/UpdateController.swift",
+          "line": 170
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "\\(taken.joined(separator: \" and \")) is already used by another app. Pick another shortcut.",
+      "pattern": "^(.+?)\\ is\\ already\\ used\\ by\\ another\\ app\\.\\ Pick\\ another\\ shortcut\\.$",
+      "raw_template": "\\(taken.joined(separator: \" and \")) is already used by another app. Pick another shortcut.",
+      "shard": "appkit-menus-alerts.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/main.swift",
+          "line": 318
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "\\(state.sendingText). Hold \\(state.companion.talk.display) to talk.",
+      "pattern": "^(.+?)\\.\\ Hold\\ (.+?)\\ to\\ talk\\.$",
+      "raw_template": "\\(state.sendingText). Hold \\(state.companion.talk.display) to talk.",
+      "shard": "appkit-menus-alerts.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/main.swift",
+          "line": 341
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "Download Freefall \\(o.version)…",
+      "pattern": "^Download\\ Freefall\\ (.+?)…$",
+      "raw_template": "Download Freefall \\(o.version)…",
+      "shard": "appkit-menus-alerts.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/UpdateController.swift",
+          "line": 97
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Downloading Freefall \\(o.version)… \\(pct)%",
+      "pattern": "^Downloading\\ Freefall\\ (.+?)…\\ (.+?)%$",
+      "raw_template": "Downloading Freefall \\(o.version)… \\(pct)%",
+      "shard": "appkit-menus-alerts.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/UpdateController.swift",
+          "line": 98
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "Freefall\\(word)",
+      "pattern": "^Freefall(.+?)$",
+      "raw_template": "Freefall\\(word)",
+      "shard": "appkit-menus-alerts.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/main.swift",
+          "line": 348
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Freefall\\(word). \\(state.sendingText)",
+      "pattern": "^Freefall(.+?)\\.\\ (.+?)$",
+      "raw_template": "Freefall\\(word). \\(state.sendingText)",
+      "shard": "appkit-menus-alerts.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/main.swift",
+          "line": 342
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "Freefall: hold \\(state.companion.talk.display) to talk. Not sending anything.",
+      "pattern": "^Freefall:\\ hold\\ (.+?)\\ to\\ talk\\.\\ Not\\ sending\\ anything\\.$",
+      "raw_template": "Freefall: hold \\(state.companion.talk.display) to talk. Not sending anything.",
+      "shard": "appkit-menus-alerts.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/main.swift",
+          "line": 347
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Freefall \\(current)'s brain did not start twice in a row. Going back restores the version you ",
+      "pattern": "^Freefall\\ (.+?)'s\\ brain\\ did\\ not\\ start\\ twice\\ in\\ a\\ row\\.\\ Going\\ back\\ restores\\ the\\ version\\ you\\ $",
+      "raw_template": "Freefall \\(current)'s brain did not start twice in a row. Going back restores the version you ",
+      "shard": "appkit-menus-alerts.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/UpdateController.swift",
+          "line": 273
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Freefall \\(o.version) is available (you have \\(o.current)).",
+      "pattern": "^Freefall\\ (.+?)\\ is\\ available\\ \\(you\\ have\\ (.+?)\\)\\.$",
+      "raw_template": "Freefall \\(o.version) is available (you have \\(o.current)).",
+      "shard": "appkit-menus-alerts.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/UpdateController.swift",
+          "line": 154
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "Freefall \\(o.version) is available (you have \\(o.current)). Download?",
+      "pattern": "^Freefall\\ (.+?)\\ is\\ available\\ \\(you\\ have\\ (.+?)\\)\\.\\ Download\\?$",
+      "raw_template": "Freefall \\(o.version) is available (you have \\(o.current)). Download?",
+      "shard": "appkit-menus-alerts.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/UpdateController.swift",
+          "line": 169
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "Freefall \\(o.version) is downloaded and verified. Freefall quits and opens again.",
+      "pattern": "^Freefall\\ (.+?)\\ is\\ downloaded\\ and\\ verified\\.\\ Freefall\\ quits\\ and\\ opens\\ again\\.$",
+      "raw_template": "Freefall \\(o.version) is downloaded and verified. Freefall quits and opens again.",
+      "shard": "appkit-menus-alerts.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/UpdateController.swift",
+          "line": 220
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Go back to \\(old)",
+      "pattern": "^Go\\ back\\ to\\ (.+?)$",
+      "raw_template": "Go back to \\(old)",
+      "shard": "appkit-menus-alerts.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/UpdateController.swift",
+          "line": 274
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Go back to Freefall \\(old)?",
+      "pattern": "^Go\\ back\\ to\\ Freefall\\ (.+?)\\?$",
+      "raw_template": "Go back to Freefall \\(old)?",
+      "shard": "appkit-menus-alerts.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/UpdateController.swift",
+          "line": 272
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Go back to Freefall \\(old)…",
+      "pattern": "^Go\\ back\\ to\\ Freefall\\ (.+?)…$",
+      "raw_template": "Go back to Freefall \\(old)…",
+      "shard": "appkit-menus-alerts.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/main.swift",
+          "line": 378
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Keep \\(current)",
+      "pattern": "^Keep\\ (.+?)$",
+      "raw_template": "Keep \\(current)",
+      "shard": "appkit-menus-alerts.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/UpdateController.swift",
+          "line": 274
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Restart to Install Freefall \\(o.version)…",
+      "pattern": "^Restart\\ to\\ Install\\ Freefall\\ (.+?)…$",
+      "raw_template": "Restart to Install Freefall \\(o.version)…",
+      "shard": "appkit-menus-alerts.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/UpdateController.swift",
+          "line": 99
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "f'{self.base_url}/audio/transcriptions'",
+      "pattern": "^(.+?)/audio/transcriptions$",
+      "raw_template": "f'{self.base_url}/audio/transcriptions'",
+      "shard": "brain-messages-errors.json",
+      "sources": [
+        {
+          "file": "src/freefall/audio/stt.py",
+          "line": 273
+        },
+        {
+          "file": "src/freefall/audio/stt.py",
+          "line": 151
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "f'{why}: Live mode would stream your voice to its model'",
+      "pattern": "^(.+?):\\ Live\\ mode\\ would\\ stream\\ your\\ voice\\ to\\ its\\ model$",
+      "raw_template": "f'{why}: Live mode would stream your voice to its model'",
+      "shard": "brain-messages-errors.json",
+      "sources": [
+        {
+          "file": "src/freefall/server/session.py",
+          "line": 1475
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "f'{vendor_label} speech-to-text takes at most {limit_s:.0f} s at a time; this was {math.ceil(seconds)} s, so nothing was sent'",
+      "pattern": "^(.+?)\\ speech\\-to\\-text\\ takes\\ at\\ most\\ (.+?)\\ s\\ at\\ a\\ time;\\ this\\ was\\ (.+?)\\ s,\\ so\\ nothing\\ was\\ sent$",
+      "raw_template": "f'{vendor_label} speech-to-text takes at most {limit_s:.0f} s at a time; this was {math.ceil(seconds)} s, so nothing was sent'",
+      "shard": "brain-messages-errors.json",
+      "sources": [
+        {
+          "file": "src/freefall/audio/stt.py",
+          "line": 337
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "f'Local Whisper error (HTTP {resp.status_code}).'",
+      "pattern": "^Local\\ Whisper\\ error\\ \\(HTTP\\ (.+?)\\)\\.$",
+      "raw_template": "f'Local Whisper error (HTTP {resp.status_code}).'",
+      "shard": "brain-messages-errors.json",
+      "sources": [
+        {
+          "file": "src/freefall/audio/stt.py",
+          "line": 298
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "f'Local Whisper error (HTTP {resp.status_code}). Try again or type.'",
+      "pattern": "^Local\\ Whisper\\ error\\ \\(HTTP\\ (.+?)\\)\\.\\ Try\\ again\\ or\\ type\\.$",
+      "raw_template": "f'Local Whisper error (HTTP {resp.status_code}). Try again or type.'",
+      "shard": "brain-messages-errors.json",
+      "sources": [
+        {
+          "file": "src/freefall/audio/stt.py",
+          "line": 299
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "f'Local Whisper redirected (HTTP {resp.status_code}); not followed.'",
+      "pattern": "^Local\\ Whisper\\ redirected\\ \\(HTTP\\ (.+?)\\);\\ not\\ followed\\.$",
+      "raw_template": "f'Local Whisper redirected (HTTP {resp.status_code}); not followed.'",
+      "shard": "brain-messages-errors.json",
+      "sources": [
+        {
+          "file": "src/freefall/audio/stt.py",
+          "line": 293
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "f'Local Whisper redirected (HTTP {resp.status_code}).'",
+      "pattern": "^Local\\ Whisper\\ redirected\\ \\(HTTP\\ (.+?)\\)\\.$",
+      "raw_template": "f'Local Whisper redirected (HTTP {resp.status_code}).'",
+      "shard": "brain-messages-errors.json",
+      "sources": [
+        {
+          "file": "src/freefall/audio/stt.py",
+          "line": 292
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "f'REFUSED: {exc}'",
+      "pattern": "^REFUSED:\\ (.+?)$",
+      "raw_template": "f'REFUSED: {exc}'",
+      "shard": "brain-messages-errors.json",
+      "sources": [
+        {
+          "file": "src/freefall/audio/stt.py",
+          "line": 317
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "f'REFUSED: {url} redirects elsewhere'",
+      "pattern": "^REFUSED:\\ (.+?)\\ redirects\\ elsewhere$",
+      "raw_template": "f'REFUSED: {url} redirects elsewhere'",
+      "shard": "brain-messages-errors.json",
+      "sources": [
+        {
+          "file": "src/freefall/audio/stt.py",
+          "line": 326
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "f'“{t.title[:80]}” did not run: {why}'",
+      "pattern": "^“(.+?)”\\ did\\ not\\ run:\\ (.+?)$",
+      "raw_template": "f'“{t.title[:80]}” did not run: {why}'",
+      "shard": "brain-messages-errors.json",
+      "sources": [
+        {
+          "file": "src/freefall/server/session.py",
+          "line": 1396
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "\\(scheme)://example.com",
+      "pattern": "^(.+?)://example\\.com$",
+      "raw_template": "\\(scheme)://example.com",
+      "shard": "client-runtime.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallClient/ClientSession.swift",
+          "line": 226
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Blocked by \\($0)",
+      "pattern": "^Blocked\\ by\\ (.+?)$",
+      "raw_template": "Blocked by \\($0)",
+      "shard": "client-runtime.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallClient/Executor.swift",
+          "line": 130
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Could not start the brain (\\(cmd.executable)): \\(error.localizedDescription)",
+      "pattern": "^Could\\ not\\ start\\ the\\ brain\\ \\((.+?)\\):\\ (.+?)$",
+      "raw_template": "Could not start the brain (\\(cmd.executable)): \\(error.localizedDescription)",
+      "shard": "client-runtime.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallClient/BrainProcess.swift",
+          "line": 261
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "Port \\(o.requested) is used by another program (not a Freefall brain), so Freefall's brain ",
+      "pattern": "^Port\\ (.+?)\\ is\\ used\\ by\\ another\\ program\\ \\(not\\ a\\ Freefall\\ brain\\),\\ so\\ Freefall's\\ brain\\ $",
+      "raw_template": "Port \\(o.requested) is used by another program (not a Freefall brain), so Freefall's brain ",
+      "shard": "client-runtime.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallClient/BrainProcess.swift",
+          "line": 117
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "bad_command: \\(reason)",
+      "pattern": "^bad_command:\\ (.+?)$",
+      "raw_template": "bad_command: \\(reason)",
+      "shard": "client-runtime.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallClient/ClientSession.swift",
+          "line": 1230
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "capture failed: \\(cause.domain) (\\(cause.code))",
+      "pattern": "^capture\\ failed:\\ (.+?)\\ \\((.+?)\\)$",
+      "raw_template": "capture failed: \\(cause.domain) (\\(cause.code))",
+      "shard": "client-runtime.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallClient/ClientSession.swift",
+          "line": 455
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "cmd \\(cmd.cmd_id): \\(note)",
+      "pattern": "^cmd\\ (.+?):\\ (.+?)$",
+      "raw_template": "cmd \\(cmd.cmd_id): \\(note)",
+      "shard": "client-runtime.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallClient/ClientSession.swift",
+          "line": 1337
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "cmd \\(cmd.cmd_id): delivered again, not run",
+      "pattern": "^cmd\\ (.+?):\\ delivered\\ again,\\ not\\ run$",
+      "raw_template": "cmd \\(cmd.cmd_id): delivered again, not run",
+      "shard": "client-runtime.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallClient/ClientSession.swift",
+          "line": 923
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "confirmation \\(ok ? \"approved\" : \"denied\") by --confirm policy",
+      "pattern": "^confirmation\\ (.+?)\\ by\\ \\-\\-confirm\\ policy$",
+      "raw_template": "confirmation \\(ok ? \"approved\" : \"denied\") by --confirm policy",
+      "shard": "client-runtime.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallClient/ClientSession.swift",
+          "line": 1025
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "connected to brain, mode \\(config.mode.rawValue)",
+      "pattern": "^connected\\ to\\ brain,\\ mode\\ (.+?)$",
+      "raw_template": "connected to brain, mode \\(config.mode.rawValue)",
+      "shard": "client-runtime.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallClient/ClientSession.swift",
+          "line": 357
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "frames held for \\(Int(clock.now() - since)) s: \\(why.rawValue)",
+      "pattern": "^frames\\ held\\ for\\ (.+?)\\ s:\\ (.+?)$",
+      "raw_template": "frames held for \\(Int(clock.now() - since)) s: \\(why.rawValue)",
+      "shard": "client-runtime.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallClient/ClientSession.swift",
+          "line": 827
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "listens on \\(o.port) this time.",
+      "pattern": "^listens\\ on\\ (.+?)\\ this\\ time\\.$",
+      "raw_template": "listens on \\(o.port) this time.",
+      "shard": "client-runtime.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallClient/BrainProcess.swift",
+          "line": 118
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "nack \\(scope.rawValue) cmds=\\(ids) released=\\(released)",
+      "pattern": "^nack\\ (.+?)\\ cmds=(.+?)\\ released=(.+?)$",
+      "raw_template": "nack \\(scope.rawValue) cmds=\\(ids) released=\\(released)",
+      "shard": "client-runtime.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallClient/ClientSession.swift",
+          "line": 1387
+        }
+      ],
+      "suggested_replacement": "$1$2$3"
+    },
+    {
+      "example_source": "off_target_app: Private mode inserts only into \\(app); switch to it and try again",
+      "pattern": "^off_target_app:\\ Private\\ mode\\ inserts\\ only\\ into\\ (.+?);\\ switch\\ to\\ it\\ and\\ try\\ again$",
+      "raw_template": "off_target_app: Private mode inserts only into \\(app); switch to it and try again",
+      "shard": "client-runtime.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallClient/ClientSession.swift",
+          "line": 632
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "off_target_window: that point is not on a visible part of \\(app)'s windows (a gap or the border ",
+      "pattern": "^off_target_window:\\ that\\ point\\ is\\ not\\ on\\ a\\ visible\\ part\\ of\\ (.+?)'s\\ windows\\ \\(a\\ gap\\ or\\ the\\ border\\ $",
+      "raw_template": "off_target_window: that point is not on a visible part of \\(app)'s windows (a gap or the border ",
+      "shard": "client-runtime.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallClient/Executor.swift",
+          "line": 126
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "push to talk: transcribed with Apple's on-device speech (\\(e.message))",
+      "pattern": "^push\\ to\\ talk:\\ transcribed\\ with\\ Apple's\\ on\\-device\\ speech\\ \\((.+?)\\)$",
+      "raw_template": "push to talk: transcribed with Apple's on-device speech (\\(e.message))",
+      "shard": "client-runtime.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallClient/ClientSession.swift",
+          "line": 570
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "unhandled event \\(env.type)",
+      "pattern": "^unhandled\\ event\\ (.+?)$",
+      "raw_template": "unhandled event \\(env.type)",
+      "shard": "client-runtime.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallClient/ClientSession.swift",
+          "line": 988
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "\\(model.name) is picked: Live is off",
+      "pattern": "^(.+?)\\ is\\ picked:\\ Live\\ is\\ off$",
+      "raw_template": "\\(model.name) is picked: Live is off",
+      "shard": "core-companion-notice.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/CompanionNotice.swift",
+          "line": 142
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Freefall could not reach the brain after \\(tries) tries",
+      "pattern": "^Freefall\\ could\\ not\\ reach\\ the\\ brain\\ after\\ (.+?)\\ tries$",
+      "raw_template": "Freefall could not reach the brain after \\(tries) tries",
+      "shard": "core-companion-notice.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/CompanionNotice.swift",
+          "line": 125
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "To use Live, choose Cloud instead of \\(model.name) in Settings > Voice > Speech recognition.",
+      "pattern": "^To\\ use\\ Live,\\ choose\\ Cloud\\ instead\\ of\\ (.+?)\\ in\\ Settings\\ >\\ Voice\\ >\\ Speech\\ recognition\\.$",
+      "raw_template": "To use Live, choose Cloud instead of \\(model.name) in Settings > Voice > Speech recognition.",
+      "shard": "core-companion-notice.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/CompanionNotice.swift",
+          "line": 145
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": ". It is reconnecting by itself (try \\(attempt) of \\(total)). Nothing runs until it is back.",
+      "pattern": "^\\.\\ It\\ is\\ reconnecting\\ by\\ itself\\ \\(try\\ (.+?)\\ of\\ (.+?)\\)\\.\\ Nothing\\ runs\\ until\\ it\\ is\\ back\\.$",
+      "raw_template": ". It is reconnecting by itself (try \\(attempt) of \\(total)). Nothing runs until it is back.",
+      "shard": "core-companion-notice.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/CompanionNotice.swift",
+          "line": 112
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "\\(company) (\\(routed) model)",
+      "pattern": "^(.+?)\\ \\((.+?)\\ model\\)$",
+      "raw_template": "\\(company) (\\(routed) model)",
+      "shard": "core-disclosure.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/Disclosure.swift",
+          "line": 53
+        },
+        {
+          "file": "app/Sources/FreefallCore/Disclosure.swift",
+          "line": 88
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "Freefall sends your screen, your voice and the text of the app you are using to \\(list(recipients)), while it is running.",
+      "pattern": "^Freefall\\ sends\\ your\\ screen,\\ your\\ voice\\ and\\ the\\ text\\ of\\ the\\ app\\ you\\ are\\ using\\ to\\ (.+?),\\ while\\ it\\ is\\ running\\.$",
+      "raw_template": "Freefall sends your screen, your voice and the text of the app you are using to \\(list(recipients)), while it is running.",
+      "shard": "core-disclosure.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/Disclosure.swift",
+          "line": 233
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Freefall sends your screen and the text of the app you are using to \\(list(recipients)), while it is running. Your voice stays on this Mac.",
+      "pattern": "^Freefall\\ sends\\ your\\ screen\\ and\\ the\\ text\\ of\\ the\\ app\\ you\\ are\\ using\\ to\\ (.+?),\\ while\\ it\\ is\\ running\\.\\ Your\\ voice\\ stays\\ on\\ this\\ Mac\\.$",
+      "raw_template": "Freefall sends your screen and the text of the app you are using to \\(list(recipients)), while it is running. Your voice stays on this Mac.",
+      "shard": "core-disclosure.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/Disclosure.swift",
+          "line": 232
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "New since you last agreed: \\(list(new)).",
+      "pattern": "^New\\ since\\ you\\ last\\ agreed:\\ (.+?)\\.$",
+      "raw_template": "New since you last agreed: \\(list(new)).",
+      "shard": "core-disclosure.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/Disclosure.swift",
+          "line": 319
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Notes for one app go to \\(recipient) with requests while that app is the one Freefall works in or the one in front.",
+      "pattern": "^Notes\\ for\\ one\\ app\\ go\\ to\\ (.+?)\\ with\\ requests\\ while\\ that\\ app\\ is\\ the\\ one\\ Freefall\\ works\\ in\\ or\\ the\\ one\\ in\\ front\\.$",
+      "raw_template": "Notes for one app go to \\(recipient) with requests while that app is the one Freefall works in or the one in front.",
+      "shard": "core-disclosure.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/Disclosure.swift",
+          "line": 257
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Private: \\(app) only, shared with \\(list(recipients)) when you ask\\(stays)",
+      "pattern": "^Private:\\ (.+?)\\ only,\\ shared\\ with\\ (.+?)\\ when\\ you\\ ask(.+?)$",
+      "raw_template": "Private: \\(app) only, shared with \\(list(recipients)) when you ask\\(stays)",
+      "shard": "core-disclosure.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/Disclosure.swift",
+          "line": 355
+        }
+      ],
+      "suggested_replacement": "$1$2$3"
+    },
+    {
+      "example_source": "Private: only \\(app), and it stays on this Mac",
+      "pattern": "^Private:\\ only\\ (.+?),\\ and\\ it\\ stays\\ on\\ this\\ Mac$",
+      "raw_template": "Private: only \\(app), and it stays on this Mac",
+      "shard": "core-disclosure.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/Disclosure.swift",
+          "line": 353
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Private: sending only \\(app) to \\(list(recipients))\\(stays)",
+      "pattern": "^Private:\\ sending\\ only\\ (.+?)\\ to\\ (.+?)(.+?)$",
+      "raw_template": "Private: sending only \\(app) to \\(list(recipients))\\(stays)",
+      "shard": "core-disclosure.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/Disclosure.swift",
+          "line": 354
+        }
+      ],
+      "suggested_replacement": "$1$2$3"
+    },
+    {
+      "example_source": "Sending your screen, voice and app text to \\(list(recipients))",
+      "pattern": "^Sending\\ your\\ screen,\\ voice\\ and\\ app\\ text\\ to\\ (.+?)$",
+      "raw_template": "Sending your screen, voice and app text to \\(list(recipients))",
+      "shard": "core-disclosure.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/Disclosure.swift",
+          "line": 349
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Sending your screen and app text to \\(list(recipients))\\(stays)",
+      "pattern": "^Sending\\ your\\ screen\\ and\\ app\\ text\\ to\\ (.+?)(.+?)$",
+      "raw_template": "Sending your screen and app text to \\(list(recipients))\\(stays)",
+      "shard": "core-disclosure.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/Disclosure.swift",
+          "line": 346
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "Shared with \\(list(recipients)) when you ask",
+      "pattern": "^Shared\\ with\\ (.+?)\\ when\\ you\\ ask$",
+      "raw_template": "Shared with \\(list(recipients)) when you ask",
+      "shard": "core-disclosure.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/Disclosure.swift",
+          "line": 333
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Shared with \\(list(recipients)) when you ask: your screen, voice and app text",
+      "pattern": "^Shared\\ with\\ (.+?)\\ when\\ you\\ ask:\\ your\\ screen,\\ voice\\ and\\ app\\ text$",
+      "raw_template": "Shared with \\(list(recipients)) when you ask: your screen, voice and app text",
+      "shard": "core-disclosure.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/Disclosure.swift",
+          "line": 350
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Shared with \\(list(recipients)) when you ask: your screen and app text\\(stays)",
+      "pattern": "^Shared\\ with\\ (.+?)\\ when\\ you\\ ask:\\ your\\ screen\\ and\\ app\\ text(.+?)$",
+      "raw_template": "Shared with \\(list(recipients)) when you ask: your screen and app text\\(stays)",
+      "shard": "core-disclosure.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/Disclosure.swift",
+          "line": 347
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "the \\(label) server at \\(raw)",
+      "pattern": "^the\\ (.+?)\\ server\\ at\\ (.+?)$",
+      "raw_template": "the \\(label) server at \\(raw)",
+      "shard": "core-disclosure.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/Disclosure.swift",
+          "line": 129
+        },
+        {
+          "file": "app/Sources/FreefallCore/Disclosure.swift",
+          "line": 130
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "\\(s.display) also switches the keyboard input source on this Mac. Pick another shortcut, for example \\(fallbackTalk.display).",
+      "pattern": "^(.+?)\\ also\\ switches\\ the\\ keyboard\\ input\\ source\\ on\\ this\\ Mac\\.\\ Pick\\ another\\ shortcut,\\ for\\ example\\ (.+?)\\.$",
+      "raw_template": "\\(s.display) also switches the keyboard input source on this Mac. Pick another shortcut, for example \\(fallbackTalk.display).",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/Shortcuts.swift",
+          "line": 178
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "\\(s.display) is already a Freefall shortcut. Each one needs its own keys.",
+      "pattern": "^(.+?)\\ is\\ already\\ a\\ Freefall\\ shortcut\\.\\ Each\\ one\\ needs\\ its\\ own\\ keys\\.$",
+      "raw_template": "\\(s.display) is already a Freefall shortcut. Each one needs its own keys.",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/Shortcuts.swift",
+          "line": 298
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "\\(s.display) is used by macOS for \\(k.name).",
+      "pattern": "^(.+?)\\ is\\ used\\ by\\ macOS\\ for\\ (.+?)\\.$",
+      "raw_template": "\\(s.display) is used by macOS for \\(k.name).",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/Shortcuts.swift",
+          "line": 285
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "\\(p.name) needs a key before it can work.",
+      "pattern": "^(.+?)\\ needs\\ a\\ key\\ before\\ it\\ can\\ work\\.$",
+      "raw_template": "\\(p.name) needs a key before it can work.",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/ModelChoice.swift",
+          "line": 43
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "A Freefall brain this app did not start is using \\(place), so Freefall did not connect to it. ",
+      "pattern": "^A\\ Freefall\\ brain\\ this\\ app\\ did\\ not\\ start\\ is\\ using\\ (.+?),\\ so\\ Freefall\\ did\\ not\\ connect\\ to\\ it\\.\\ $",
+      "raw_template": "A Freefall brain this app did not start is using \\(place), so Freefall did not connect to it. ",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/BrainLaunch.swift",
+          "line": 146
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Bearer \\($0)",
+      "pattern": "^Bearer\\ (.+?)$",
+      "raw_template": "Bearer \\($0)",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/KeyCheck.swift",
+          "line": 49
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Codex could not finish signing in (exit \\(exitCode)). Try again.",
+      "pattern": "^Codex\\ could\\ not\\ finish\\ signing\\ in\\ \\(exit\\ (.+?)\\)\\.\\ Try\\ again\\.$",
+      "raw_template": "Codex could not finish signing in (exit \\(exitCode)). Try again.",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/ChatGPTPlan.swift",
+          "line": 77
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Could not copy the new version next to Freefall: \\(error.localizedDescription)",
+      "pattern": "^Could\\ not\\ copy\\ the\\ new\\ version\\ next\\ to\\ Freefall:\\ (.+?)$",
+      "raw_template": "Could not copy the new version next to Freefall: \\(error.localizedDescription)",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/UpdateInstall.swift",
+          "line": 253
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Could not go back (\\(error.localizedDescription)). Nothing was changed.",
+      "pattern": "^Could\\ not\\ go\\ back\\ \\((.+?)\\)\\.\\ Nothing\\ was\\ changed\\.$",
+      "raw_template": "Could not go back (\\(error.localizedDescription)). Nothing was changed.",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/UpdateInstall.swift",
+          "line": 393
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Could not replace Freefall (\\(error.localizedDescription)). Nothing was changed.",
+      "pattern": "^Could\\ not\\ replace\\ Freefall\\ \\((.+?)\\)\\.\\ Nothing\\ was\\ changed\\.$",
+      "raw_template": "Could not replace Freefall (\\(error.localizedDescription)). Nothing was changed.",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/UpdateInstall.swift",
+          "line": 326
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Freefall cannot hear you: the microphone is off for Freefall. Open \\(settings) > ",
+      "pattern": "^Freefall\\ cannot\\ hear\\ you:\\ the\\ microphone\\ is\\ off\\ for\\ Freefall\\.\\ Open\\ (.+?)\\ >\\ $",
+      "raw_template": "Freefall cannot hear you: the microphone is off for Freefall. Open \\(settings) > ",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/InputReadiness.swift",
+          "line": 102
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Freefall cannot read or use other apps: \\(controlName) is off for Freefall, so no screen is sent ",
+      "pattern": "^Freefall\\ cannot\\ read\\ or\\ use\\ other\\ apps:\\ (.+?)\\ is\\ off\\ for\\ Freefall,\\ so\\ no\\ screen\\ is\\ sent\\ $",
+      "raw_template": "Freefall cannot read or use other apps: \\(controlName) is off for Freefall, so no screen is sent ",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/InputReadiness.swift",
+          "line": 90
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Freefall cannot see the screen: Screen Recording is off for Freefall. Open \\(settings) > ",
+      "pattern": "^Freefall\\ cannot\\ see\\ the\\ screen:\\ Screen\\ Recording\\ is\\ off\\ for\\ Freefall\\.\\ Open\\ (.+?)\\ >\\ $",
+      "raw_template": "Freefall cannot see the screen: Screen Recording is off for Freefall. Open \\(settings) > ",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/InputReadiness.swift",
+          "line": 69
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Key \\(code)",
+      "pattern": "^Key\\ (.+?)$",
+      "raw_template": "Key \\(code)",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/Shortcuts.swift",
+          "line": 112
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Ollama on this Mac. No key, no cloud. Install Ollama, then run ollama pull \\(name) once in ",
+      "pattern": "^Ollama\\ on\\ this\\ Mac\\.\\ No\\ key,\\ no\\ cloud\\.\\ Install\\ Ollama,\\ then\\ run\\ ollama\\ pull\\ (.+?)\\ once\\ in\\ $",
+      "raw_template": "Ollama on this Mac. No key, no cloud. Install Ollama, then run ollama pull \\(name) once in ",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/BrainLaunch.swift",
+          "line": 286
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Port \\(port) and the next \\(count) are used by other programs (not a Freefall brain), so Freefall's brain ",
+      "pattern": "^Port\\ (.+?)\\ and\\ the\\ next\\ (.+?)\\ are\\ used\\ by\\ other\\ programs\\ \\(not\\ a\\ Freefall\\ brain\\),\\ so\\ Freefall's\\ brain\\ $",
+      "raw_template": "Port \\(port) and the next \\(count) are used by other programs (not a Freefall brain), so Freefall's brain ",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/BrainLaunch.swift",
+          "line": 153
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "Port \\(port) is taken by another program. Quit it, or change the brain URL in Settings.",
+      "pattern": "^Port\\ (.+?)\\ is\\ taken\\ by\\ another\\ program\\.\\ Quit\\ it,\\ or\\ change\\ the\\ brain\\ URL\\ in\\ Settings\\.$",
+      "raw_template": "Port \\(port) is taken by another program. Quit it, or change the brain URL in Settings.",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/BrainLaunch.swift",
+          "line": 465
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Step \\(tab.number) of \\(Self.tabCount)",
+      "pattern": "^Step\\ (.+?)\\ of\\ (.+?)$",
+      "raw_template": "Step \\(tab.number) of \\(Self.tabCount)",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/Onboarding.swift",
+          "line": 108
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "Terminal\\(size). Freefall never downloads it for you.",
+      "pattern": "^Terminal(.+?)\\.\\ Freefall\\ never\\ downloads\\ it\\ for\\ you\\.$",
+      "raw_template": "Terminal\\(size). Freefall never downloads it for you.",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/BrainLaunch.swift",
+          "line": 287
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "The brain stopped: \\(last.prefix(160))",
+      "pattern": "^The\\ brain\\ stopped:\\ (.+?)$",
+      "raw_template": "The brain stopped: \\(last.prefix(160))",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/BrainLaunch.swift",
+          "line": 475
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "The downloaded app is not Freefall (\\(new.id ?? \"no bundle id\")), so it was not installed.",
+      "pattern": "^The\\ downloaded\\ app\\ is\\ not\\ Freefall\\ \\((.+?)\\),\\ so\\ it\\ was\\ not\\ installed\\.$",
+      "raw_template": "The downloaded app is not Freefall (\\(new.id ?? \"no bundle id\")), so it was not installed.",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/UpdateInstall.swift",
+          "line": 272
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "The downloaded app is signed by a different developer (\\(candidate.teamID ?? \"none\")), ",
+      "pattern": "^The\\ downloaded\\ app\\ is\\ signed\\ by\\ a\\ different\\ developer\\ \\((.+?)\\),\\ $",
+      "raw_template": "The downloaded app is signed by a different developer (\\(candidate.teamID ?? \"none\")), ",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/UpdateInstall.swift",
+          "line": 95
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "The downloaded app is version \\(new.version ?? \"?\"), not \\(expectedVersion), so it was not installed.",
+      "pattern": "^The\\ downloaded\\ app\\ is\\ version\\ (.+?),\\ not\\ (.+?),\\ so\\ it\\ was\\ not\\ installed\\.$",
+      "raw_template": "The downloaded app is version \\(new.version ?? \"?\"), not \\(expectedVersion), so it was not installed.",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/UpdateInstall.swift",
+          "line": 275
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "The downloaded disk image could not be opened (hdiutil \\(status)).",
+      "pattern": "^The\\ downloaded\\ disk\\ image\\ could\\ not\\ be\\ opened\\ \\(hdiutil\\ (.+?)\\)\\.$",
+      "raw_template": "The downloaded disk image could not be opened (hdiutil \\(status)).",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/UpdateInstall.swift",
+          "line": 122
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "The signed manifest names another developer (\\(manifestTeamID ?? \"none\")), so the ",
+      "pattern": "^The\\ signed\\ manifest\\ names\\ another\\ developer\\ \\((.+?)\\),\\ so\\ the\\ $",
+      "raw_template": "The signed manifest names another developer (\\(manifestTeamID ?? \"none\")), so the ",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/UpdateInstall.swift",
+          "line": 99
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "The update would not be newer than \\(current), so it was refused.",
+      "pattern": "^The\\ update\\ would\\ not\\ be\\ newer\\ than\\ (.+?),\\ so\\ it\\ was\\ refused\\.$",
+      "raw_template": "The update would not be newer than \\(current), so it was refused.",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/UpdateCheck.swift",
+          "line": 105
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Using the brain already running at \\(brainURL).",
+      "pattern": "^Using\\ the\\ brain\\ already\\ running\\ at\\ (.+?)\\.$",
+      "raw_template": "Using the brain already running at \\(brainURL).",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/BrainLaunch.swift",
+          "line": 185
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Your talk shortcut is now \\(new.display). macOS uses \\(old.display) to switch the keyboard input source on this Mac. Change it in Settings > Shortcuts.",
+      "pattern": "^Your\\ talk\\ shortcut\\ is\\ now\\ (.+?)\\.\\ macOS\\ uses\\ (.+?)\\ to\\ switch\\ the\\ keyboard\\ input\\ source\\ on\\ this\\ Mac\\.\\ Change\\ it\\ in\\ Settings\\ >\\ Shortcuts\\.$",
+      "raw_template": "Your talk shortcut is now \\(new.display). macOS uses \\(old.display) to switch the keyboard input source on this Mac. Change it in Settings > Shortcuts.",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/Shortcuts.swift",
+          "line": 173
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": " Your \\(ready.name) key is already saved.",
+      "pattern": "^\\ Your\\ (.+?)\\ key\\ is\\ already\\ saved\\.$",
+      "raw_template": " Your \\(ready.name) key is already saved.",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/ModelChoice.swift",
+          "line": 50
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": " Your \\(p.name) key is saved in Freefall, but this brain was started outside the app and uses its own environment (\\(account)).",
+      "pattern": "^\\ Your\\ (.+?)\\ key\\ is\\ saved\\ in\\ Freefall,\\ but\\ this\\ brain\\ was\\ started\\ outside\\ the\\ app\\ and\\ uses\\ its\\ own\\ environment\\ \\((.+?)\\)\\.$",
+      "raw_template": " Your \\(p.name) key is saved in Freefall, but this brain was started outside the app and uses its own environment (\\(account)).",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/BrainLaunch.swift",
+          "line": 187
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "and certificate leaf[subject.OU] = \"\\(team)\"",
+      "pattern": "^and\\ certificate\\ leaf\\[subject\\.OU\\]\\ =\\ \"(.+?)\"$",
+      "raw_template": "and certificate leaf[subject.OU] = \\\"\\(team)\\\"",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/UpdateInstall.swift",
+          "line": 41
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "and nothing is clicked or typed. Open \\(settings) > \\(controlName), turn on Freefall ",
+      "pattern": "^and\\ nothing\\ is\\ clicked\\ or\\ typed\\.\\ Open\\ (.+?)\\ >\\ (.+?),\\ turn\\ on\\ Freefall\\ $",
+      "raw_template": "and nothing is clicked or typed. Open \\(settings) > \\(controlName), turn on Freefall ",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/InputReadiness.swift",
+          "line": 91
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "could not start. Quit one of them (to see which: lsof -nP -iTCP:\\(port) -sTCP:LISTEN), ",
+      "pattern": "^could\\ not\\ start\\.\\ Quit\\ one\\ of\\ them\\ \\(to\\ see\\ which:\\ lsof\\ \\-nP\\ \\-iTCP:(.+?)\\ \\-sTCP:LISTEN\\),\\ $",
+      "raw_template": "could not start. Quit one of them (to see which: lsof -nP -iTCP:\\(port) -sTCP:LISTEN), ",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/BrainLaunch.swift",
+          "line": 154
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "mount-\\(UUID().uuidString.prefix(8))",
+      "pattern": "^mount\\-(.+?)$",
+      "raw_template": "mount-\\(UUID().uuidString.prefix(8))",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/UpdateInstall.swift",
+          "line": 228
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "port \\($0.port)",
+      "pattern": "^port\\ (.+?)$",
+      "raw_template": "port \\($0.port)",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/BrainLaunch.swift",
+          "line": 145
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "type \"\\(q)\"",
+      "pattern": "^type\\ \"(.+?)\"$",
+      "raw_template": "type \\\"\\(q)\\\"",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/Companion.swift",
+          "line": 150
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "update or a rebuild. In \\(off.joined(separator: \" and \")), select Freefall, remove it with -, ",
+      "pattern": "^update\\ or\\ a\\ rebuild\\.\\ In\\ (.+?),\\ select\\ Freefall,\\ remove\\ it\\ with\\ \\-,\\ $",
+      "raw_template": "update or a rebuild. In \\(off.joined(separator: \" and \")), select Freefall, remove it with -, ",
+      "shard": "core-settings-notices.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallCore/InputReadiness.swift",
+          "line": 83
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "\\(day) \\(t.started.formatted(date: .omitted, time: .shortened)) · \\(t.mode.capitalized) · \\(t.steps.count) actions · \\(String(format: \"%.1f s\", t.duration))",
+      "pattern": "^(.+?)\\ (.+?)\\ ·\\ (.+?)\\ ·\\ (.+?)\\ actions\\ ·\\ (.+?)$",
+      "raw_template": "\\(day) \\(t.started.formatted(date: .omitted, time: .shortened)) · \\(t.mode.capitalized) · \\(t.steps.count) actions · \\(String(format: \"%.1f s\", t.duration))",
+      "shard": "history.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/HistoryView.swift",
+          "line": 120
+        }
+      ],
+      "suggested_replacement": "$1$2$3$4$5"
+    },
+    {
+      "example_source": "Action \\(n), \\(s.text), \\(String(format: \"%.1f\", s.totalMs / 1000)) seconds: think \\(Int(s.think ?? 0)) milliseconds, act \\(Int(s.act ?? 0))",
+      "pattern": "^Action\\ (.+?),\\ (.+?),\\ (.+?)\\ seconds:\\ think\\ (.+?)\\ milliseconds,\\ act\\ (.+?)$",
+      "raw_template": "Action \\(n), \\(s.text), \\(String(format: \"%.1f\", s.totalMs / 1000)) seconds: think \\(Int(s.think ?? 0)) milliseconds, act \\(Int(s.act ?? 0))",
+      "shard": "history.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/HistoryView.swift",
+          "line": 184
+        }
+      ],
+      "suggested_replacement": "$1$2$3$4$5"
+    },
+    {
+      "example_source": "\\(cli.accountName): selected",
+      "pattern": "^(.+?):\\ selected$",
+      "raw_template": "\\(cli.accountName): selected",
+      "shard": "onboarding-agent.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingAgentStep.swift",
+          "line": 192
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "\\(chosen.name) API key",
+      "pattern": "^(.+?)\\ API\\ key$",
+      "raw_template": "\\(chosen.name) API key",
+      "shard": "onboarding-agent.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingAgentStep.swift",
+          "line": 265
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Asks \\(chosen.name) whether the key works (a free request, no screenshot), then saves it to the login Keychain",
+      "pattern": "^Asks\\ (.+?)\\ whether\\ the\\ key\\ works\\ \\(a\\ free\\ request,\\ no\\ screenshot\\),\\ then\\ saves\\ it\\ to\\ the\\ login\\ Keychain$",
+      "raw_template": "Asks \\(chosen.name) whether the key works (a free request, no screenshot), then saves it to the login Keychain",
+      "shard": "onboarding-agent.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingAgentStep.swift",
+          "line": 269
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "ChatGPT plan: \\(state.chatgptSignIn.summary)",
+      "pattern": "^ChatGPT\\ plan:\\ (.+?)$",
+      "raw_template": "ChatGPT plan: \\(state.chatgptSignIn.summary)",
+      "shard": "onboarding-agent.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingAgentStep.swift",
+          "line": 238
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Checked with \\(chosen.name), then saved to the login Keychain, never to a file. Return does this.",
+      "pattern": "^Checked\\ with\\ (.+?),\\ then\\ saved\\ to\\ the\\ login\\ Keychain,\\ never\\ to\\ a\\ file\\.\\ Return\\ does\\ this\\.$",
+      "raw_template": "Checked with \\(chosen.name), then saved to the login Keychain, never to a file. Return does this.",
+      "shard": "onboarding-agent.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingAgentStep.swift",
+          "line": 265
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Data goes to \\(Disclosure.list(r))",
+      "pattern": "^Data\\ goes\\ to\\ (.+?)$",
+      "raw_template": "Data goes to \\(Disclosure.list(r))",
+      "shard": "onboarding-agent.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingAgentStep.swift",
+          "line": 41
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Done\\(time): “\\(AppState.instantDemoText)” became a scroll, with no model. Dry run, nothing moved.",
+      "pattern": "^Done(.+?):\\ “(.+?)”\\ became\\ a\\ scroll,\\ with\\ no\\ model\\.\\ Dry\\ run,\\ nothing\\ moved\\.$",
+      "raw_template": "Done\\(time): \\u{201C}\\(AppState.instantDemoText)\\u{201D} became a scroll, with no model. Dry run, nothing moved.",
+      "shard": "onboarding-agent.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingAgentStep.swift",
+          "line": 67
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "Get one at \\(chosen.keyHint). Kept as \\(account) in your login Keychain.",
+      "pattern": "^Get\\ one\\ at\\ (.+?)\\.\\ Kept\\ as\\ (.+?)\\ in\\ your\\ login\\ Keychain\\.$",
+      "raw_template": "Get one at \\(chosen.keyHint). Kept as \\(account) in your login Keychain.",
+      "shard": "onboarding-agent.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingAgentStep.swift",
+          "line": 292
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "Goes to \\(f.step.name)",
+      "pattern": "^Goes\\ to\\ (.+?)$",
+      "raw_template": "Goes to \\(f.step.name)",
+      "shard": "onboarding-agent.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingView.swift",
+          "line": 151
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Paste a new \\(chosen.name) key",
+      "pattern": "^Paste\\ a\\ new\\ (.+?)\\ key$",
+      "raw_template": "Paste a new \\(chosen.name) key",
+      "shard": "onboarding-agent.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingAgentStep.swift",
+          "line": 254
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Paste your \\(chosen.name) key",
+      "pattern": "^Paste\\ your\\ (.+?)\\ key$",
+      "raw_template": "Paste your \\(chosen.name) key",
+      "shard": "onboarding-agent.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingAgentStep.swift",
+          "line": 258
+        },
+        {
+          "file": "app/Sources/FreefallApp/OnboardingAgentStep.swift",
+          "line": 260
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Saves the key to the login Keychain without asking \\(chosen.name)",
+      "pattern": "^Saves\\ the\\ key\\ to\\ the\\ login\\ Keychain\\ without\\ asking\\ (.+?)$",
+      "raw_template": "Saves the key to the login Keychain without asking \\(chosen.name)",
+      "shard": "onboarding-agent.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingAgentStep.swift",
+          "line": 284
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "See it work first: try \\(AppState.instantDemoText)",
+      "pattern": "^See\\ it\\ work\\ first:\\ try\\ (.+?)$",
+      "raw_template": "See it work first: try \\(AppState.instantDemoText)",
+      "shard": "onboarding-agent.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingAgentStep.swift",
+          "line": 82
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "See it work first: try “\\(AppState.instantDemoText)”",
+      "pattern": "^See\\ it\\ work\\ first:\\ try\\ “(.+?)”$",
+      "raw_template": "See it work first: try \\u{201C}\\(AppState.instantDemoText)\\u{201D}",
+      "shard": "onboarding-agent.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingAgentStep.swift",
+          "line": 76
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "The model id for \\(chosen.name). The default is fine.",
+      "pattern": "^The\\ model\\ id\\ for\\ (.+?)\\.\\ The\\ default\\ is\\ fine\\.$",
+      "raw_template": "The model id for \\(chosen.name). The default is fine.",
+      "shard": "onboarding-agent.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingAgentStep.swift",
+          "line": 309
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Try “\\(AppState.instantDemoText)” again",
+      "pattern": "^Try\\ “(.+?)”\\ again$",
+      "raw_template": "Try \\u{201C}\\(AppState.instantDemoText)\\u{201D} again",
+      "shard": "onboarding-agent.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingAgentStep.swift",
+          "line": 77
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": " in \\($0) ms",
+      "pattern": "^\\ in\\ (.+?)\\ ms$",
+      "raw_template": " in \\($0) ms",
+      "shard": "onboarding-agent.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingAgentStep.swift",
+          "line": 66
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "\\(grantedCount) of 3 allowed",
+      "pattern": "^(.+?)\\ of\\ 3\\ allowed$",
+      "raw_template": "\\(grantedCount) of 3 allowed",
+      "shard": "onboarding-practice.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingView.swift",
+          "line": 287
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Choose \\(o.title) for \\(label.lowercased())",
+      "pattern": "^Choose\\ (.+?)\\ for\\ (.+?)$",
+      "raw_template": "Choose \\(o.title) for \\(label.lowercased())",
+      "shard": "onboarding-practice.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingStyle.swift",
+          "line": 236
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "Keeps the defaults and goes to \\(target.name)",
+      "pattern": "^Keeps\\ the\\ defaults\\ and\\ goes\\ to\\ (.+?)$",
+      "raw_template": "Keeps the defaults and goes to \\(target.name)",
+      "shard": "onboarding-practice.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingView.swift",
+          "line": 281
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Only \\($0)",
+      "pattern": "^Only\\ (.+?)$",
+      "raw_template": "Only \\($0)",
+      "shard": "onboarding-practice.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingArt.swift",
+          "line": 82
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Or try “\\(AppState.instantDemoText)” on your screen",
+      "pattern": "^Or\\ try\\ “(.+?)”\\ on\\ your\\ screen$",
+      "raw_template": "Or try \\u{201C}\\(AppState.instantDemoText)\\u{201D} on your screen",
+      "shard": "onboarding-practice.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingView.swift",
+          "line": 495
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Planned \\(n) step\\(n == 1 ? \"\" : \"s\"). Nothing was clicked.",
+      "pattern": "^Planned\\ (.+?)\\ step(.+?)\\.\\ Nothing\\ was\\ clicked\\.$",
+      "raw_template": "Planned \\(n) step\\(n == 1 ? \"\" : \"s\"). Nothing was clicked.",
+      "shard": "onboarding-practice.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingView.swift",
+          "line": 573
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "Practice: \\(guide.caption)",
+      "pattern": "^Practice:\\ (.+?)$",
+      "raw_template": "Practice: \\(guide.caption)",
+      "shard": "onboarding-practice.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingView.swift",
+          "line": 492
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Press \\($0.words) to open Freefall from any app, even when its menu-bar icon is hidden.",
+      "pattern": "^Press\\ (.+?)\\ to\\ open\\ Freefall\\ from\\ any\\ app,\\ even\\ when\\ its\\ menu\\-bar\\ icon\\ is\\ hidden\\.$",
+      "raw_template": "Press \\($0.words) to open Freefall from any app, even when its menu-bar icon is hidden.",
+      "shard": "onboarding-practice.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingView.swift",
+          "line": 565
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Step \\(tab.number) of \\(OnboardingFlow.tabCount): \\(tab.name)",
+      "pattern": "^Step\\ (.+?)\\ of\\ (.+?):\\ (.+?)$",
+      "raw_template": "Step \\(tab.number) of \\(OnboardingFlow.tabCount): \\(tab.name)",
+      "shard": "onboarding-practice.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingView.swift",
+          "line": 234
+        }
+      ],
+      "suggested_replacement": "$1$2$3"
+    },
+    {
+      "example_source": "Try \\(AppState.instantDemoText) on your screen",
+      "pattern": "^Try\\ (.+?)\\ on\\ your\\ screen$",
+      "raw_template": "Try \\(AppState.instantDemoText) on your screen",
+      "shard": "onboarding-practice.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingView.swift",
+          "line": 500
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "\\(p.name): allowed",
+      "pattern": "^(.+?):\\ allowed$",
+      "raw_template": "\\(p.name): allowed",
+      "shard": "onboarding-share-permissions.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingView.swift",
+          "line": 429
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "\\(p.name): not allowed yet",
+      "pattern": "^(.+?):\\ not\\ allowed\\ yet$",
+      "raw_template": "\\(p.name): not allowed yet",
+      "shard": "onboarding-share-permissions.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingView.swift",
+          "line": 453
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Allow \\(p.name)",
+      "pattern": "^Allow\\ (.+?)$",
+      "raw_template": "Allow \\(p.name)",
+      "shard": "onboarding-share-permissions.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingView.swift",
+          "line": 463
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Open System Settings for \\(p.name)",
+      "pattern": "^Open\\ System\\ Settings\\ for\\ (.+?)$",
+      "raw_template": "Open System Settings for \\(p.name)",
+      "shard": "onboarding-share-permissions.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingView.swift",
+          "line": 463
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Opens Privacy & Security > \\(p.name). Turn on Freefall there.",
+      "pattern": "^Opens\\ Privacy\\ \\&\\ Security\\ >\\ (.+?)\\.\\ Turn\\ on\\ Freefall\\ there\\.$",
+      "raw_template": "Opens Privacy & Security > \\(p.name). Turn on Freefall there.",
+      "shard": "onboarding-share-permissions.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingView.swift",
+          "line": 464
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "\\(m.name): in use",
+      "pattern": "^(.+?):\\ in\\ use$",
+      "raw_template": "\\(m.name): in use",
+      "shard": "onboarding-voice.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingVoiceStep.swift",
+          "line": 138
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "\\(Int(value * 100)) percent",
+      "pattern": "^(.+?)\\ percent$",
+      "raw_template": "\\(Int(value * 100)) percent",
+      "shard": "onboarding-voice.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingVoiceStep.swift",
+          "line": 189
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Download \\(m.name)",
+      "pattern": "^Download\\ (.+?)$",
+      "raw_template": "Download \\(m.name)",
+      "shard": "onboarding-voice.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingVoiceStep.swift",
+          "line": 131
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Downloading \\(Int(p * 100))%",
+      "pattern": "^Downloading\\ (.+?)%$",
+      "raw_template": "Downloading \\(Int(p * 100))%",
+      "shard": "onboarding-voice.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingVoiceStep.swift",
+          "line": 107
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Downloads \\(m.size) once from Hugging Face, checks every file, then keeps your voice on this Mac",
+      "pattern": "^Downloads\\ (.+?)\\ once\\ from\\ Hugging\\ Face,\\ checks\\ every\\ file,\\ then\\ keeps\\ your\\ voice\\ on\\ this\\ Mac$",
+      "raw_template": "Downloads \\(m.size) once from Hugging Face, checks every file, then keeps your voice on this Mac",
+      "shard": "onboarding-voice.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingVoiceStep.swift",
+          "line": 131
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Hold \\(state.companion.talk.words) to talk, in any app. Change it in Settings > Shortcuts.",
+      "pattern": "^Hold\\ (.+?)\\ to\\ talk,\\ in\\ any\\ app\\.\\ Change\\ it\\ in\\ Settings\\ >\\ Shortcuts\\.$",
+      "raw_template": "Hold \\(state.companion.talk.words) to talk, in any app. Change it in Settings > Shortcuts.",
+      "shard": "onboarding-voice.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingVoiceStep.swift",
+          "line": 27
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Recommended · \\(m.size)",
+      "pattern": "^Recommended\\ ·\\ (.+?)$",
+      "raw_template": "Recommended · \\(m.size)",
+      "shard": "onboarding-voice.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingVoiceStep.swift",
+          "line": 102
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Stops the \\(m.name) download. Nothing half-downloaded is kept.",
+      "pattern": "^Stops\\ the\\ (.+?)\\ download\\.\\ Nothing\\ half\\-downloaded\\ is\\ kept\\.$",
+      "raw_template": "Stops the \\(m.name) download. Nothing half-downloaded is kept.",
+      "shard": "onboarding-voice.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingVoiceStep.swift",
+          "line": 135
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Use \\(m.name)",
+      "pattern": "^Use\\ (.+?)$",
+      "raw_template": "Use \\(m.name)",
+      "shard": "onboarding-voice.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/OnboardingVoiceStep.swift",
+          "line": 142
+        },
+        {
+          "file": "app/Sources/FreefallCore/ModelChoice.swift",
+          "line": 49
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Freefall note: \\(text)",
+      "pattern": "^Freefall\\ note:\\ (.+?)$",
+      "raw_template": "Freefall note: \\(text)",
+      "shard": "overlay-draw.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallClient/UI/DrawLayer.swift",
+          "line": 420
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Freefall, \\(text)",
+      "pattern": "^Freefall,\\ (.+?)$",
+      "raw_template": "Freefall, \\(text)",
+      "shard": "overlay-pills.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallClient/UI/BuddyViews.swift",
+          "line": 176
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Freefall is \\(labelText.isEmpty ? \"idle\" : labelText)",
+      "pattern": "^Freefall\\ is\\ (.+?)$",
+      "raw_template": "Freefall is \\(labelText.isEmpty ? \"idle\" : labelText)",
+      "shard": "overlay-pills.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallClient/UI/BuddyModel.swift",
+          "line": 141
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Freefall wants to \\(summary.lowercased()) in \\(Int(countdown)) seconds",
+      "pattern": "^Freefall\\ wants\\ to\\ (.+?)\\ in\\ (.+?)\\ seconds$",
+      "raw_template": "Freefall wants to \\(summary.lowercased()) in \\(Int(countdown)) seconds",
+      "shard": "overlay-pills.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallClient/UI/BuddyModel.swift",
+          "line": 195
+        },
+        {
+          "file": "app/Sources/FreefallClient/UI/BuddyViews.swift",
+          "line": 244
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "confirmation \\(c.id): approval by \\(source.rawValue) ignored: \\(why)",
+      "pattern": "^confirmation\\ (.+?):\\ approval\\ by\\ (.+?)\\ ignored:\\ (.+?)$",
+      "raw_template": "confirmation \\(c.id): approval by \\(source.rawValue) ignored: \\(why)",
+      "shard": "overlay-pills.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallClient/UI/BuddyModel.swift",
+          "line": 204
+        }
+      ],
+      "suggested_replacement": "$1$2$3"
+    },
+    {
+      "example_source": "confirmation \\(c.id) approved (\\(source.rawValue))",
+      "pattern": "^confirmation\\ (.+?)\\ approved\\ \\((.+?)\\)$",
+      "raw_template": "confirmation \\(c.id) approved (\\(source.rawValue))",
+      "shard": "overlay-pills.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallClient/UI/BuddyModel.swift",
+          "line": 207
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "it came less than \\(approveSettle) s after the pill appeared",
+      "pattern": "^it\\ came\\ less\\ than\\ (.+?)\\ s\\ after\\ the\\ pill\\ appeared$",
+      "raw_template": "it came less than \\(approveSettle) s after the pill appeared",
+      "shard": "overlay-pills.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallClient/UI/BuddyModel.swift",
+          "line": 188
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "\\(s.status.rawValue), \\(String(format: \"%.1f\", s.totalMs / 1000)) seconds",
+      "pattern": "^(.+?),\\ (.+?)\\ seconds$",
+      "raw_template": "\\(s.status.rawValue), \\(String(format: \"%.1f\", s.totalMs / 1000)) seconds",
+      "shard": "popover-dynamic.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/PopoverView.swift",
+          "line": 337
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "\\(p.name) needs a key. Paste it in Settings > Models.",
+      "pattern": "^(.+?)\\ needs\\ a\\ key\\.\\ Paste\\ it\\ in\\ Settings\\ >\\ Models\\.$",
+      "raw_template": "\\(p.name) needs a key. Paste it in Settings > Models.",
+      "shard": "popover-dynamic.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/AppState.swift",
+          "line": 728
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "\\($0.split(separator: \":\").last ?? \"\") · \\(Int((l.fps ?? 1).rounded())) fps",
+      "pattern": "^(.+?)\\ ·\\ (.+?)\\ fps$",
+      "raw_template": "\\($0.split(separator: \":\").last ?? \"\") · \\(Int((l.fps ?? 1).rounded())) fps",
+      "shard": "popover-dynamic.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/AppState.swift",
+          "line": 1002
+        }
+      ],
+      "suggested_replacement": "$1$2"
+    },
+    {
+      "example_source": "Opened \\(name)",
+      "pattern": "^Opened\\ (.+?)$",
+      "raw_template": "Opened \\(name)",
+      "shard": "popover-dynamic.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/AppState.swift",
+          "line": 1543
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Pointed at \"\\(l)\"",
+      "pattern": "^Pointed\\ at\\ \"(.+?)\"$",
+      "raw_template": "Pointed at \\\"\\(l)\\\"",
+      "shard": "popover-dynamic.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/AppState.swift",
+          "line": 1544
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Pressed \\(k.joined(separator: \"+\"))",
+      "pattern": "^Pressed\\ (.+?)$",
+      "raw_template": "Pressed \\(k.joined(separator: \"+\"))",
+      "shard": "popover-dynamic.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/AppState.swift",
+          "line": 1532
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Said \"\\(t)\"",
+      "pattern": "^Said\\ \"(.+?)\"$",
+      "raw_template": "Said \\\"\\(t)\\\"",
+      "shard": "popover-dynamic.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/AppState.swift",
+          "line": 1537
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Talk: hold \\(state.companion.talk.display)",
+      "pattern": "^Talk:\\ hold\\ (.+?)$",
+      "raw_template": "Talk: hold \\(state.companion.talk.display)",
+      "shard": "popover-dynamic.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/PopoverView.swift",
+          "line": 176
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Talk shortcut: hold \\(state.companion.talk.words), from any app",
+      "pattern": "^Talk\\ shortcut:\\ hold\\ (.+?),\\ from\\ any\\ app$",
+      "raw_template": "Talk shortcut: hold \\(state.companion.talk.words), from any app",
+      "shard": "popover-dynamic.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/PopoverView.swift",
+          "line": 203
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Typed \"\\(t)\"",
+      "pattern": "^Typed\\ \"(.+?)\"$",
+      "raw_template": "Typed \\\"\\(t)\\\"",
+      "shard": "popover-dynamic.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/AppState.swift",
+          "line": 1529
+        },
+        {
+          "file": "app/Sources/FreefallApp/AppState.swift",
+          "line": 1541
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Waited \\(ms) ms",
+      "pattern": "^Waited\\ (.+?)\\ ms$",
+      "raw_template": "Waited \\(ms) ms",
+      "shard": "popover-dynamic.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/AppState.swift",
+          "line": 1536
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "in \\(state.countdown) s",
+      "pattern": "^in\\ (.+?)\\ s$",
+      "raw_template": "in \\(state.countdown) s",
+      "shard": "popover-dynamic.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/PopoverView.swift",
+          "line": 330
+        },
+        {
+          "file": "app/Sources/FreefallClient/UI/BuddyViews.swift",
+          "line": 228
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "unreachable (\\(why))",
+      "pattern": "^unreachable\\ \\((.+?)\\)$",
+      "raw_template": "unreachable (\\(why))",
+      "shard": "popover-dynamic.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/AppState+Report.swift",
+          "line": 25
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "x-apple.systempreferences:com.apple.preference.security?\\(pane)",
+      "pattern": "^x\\-apple\\.systempreferences:com\\.apple\\.preference\\.security\\?(.+?)$",
+      "raw_template": "x-apple.systempreferences:com.apple.preference.security?\\(pane)",
+      "shard": "popover-dynamic.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/AppState.swift",
+          "line": 1622
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Remove all notes for \\(removeNotesApp ?? \"this app\")?",
+      "pattern": "^Remove\\ all\\ notes\\ for\\ (.+?)\\?$",
+      "raw_template": "Remove all notes for \\(removeNotesApp ?? \"this app\")?",
+      "shard": "settings-safety-privacy.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/SettingsView.swift",
+          "line": 534
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Version \\(Freefall.version). Open source, model-agnostic.",
+      "pattern": "^Version\\ (.+?)\\.\\ Open\\ source,\\ model\\-agnostic\\.$",
+      "raw_template": "Version \\(Freefall.version). Open source, model-agnostic.",
+      "shard": "settings-shortcuts-about.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/SettingsView.swift",
+          "line": 559
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "\\(m.name) is picked below, in Speech recognition. Live mode stays off while it is, even with this switch off.",
+      "pattern": "^(.+?)\\ is\\ picked\\ below,\\ in\\ Speech\\ recognition\\.\\ Live\\ mode\\ stays\\ off\\ while\\ it\\ is,\\ even\\ with\\ this\\ switch\\ off\\.$",
+      "raw_template": "\\(m.name) is picked below, in Speech recognition. Live mode stays off while it is, even with this switch off.",
+      "shard": "settings-voice.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/SettingsView.swift",
+          "line": 378
+        }
+      ],
+      "suggested_replacement": "$1"
+    },
+    {
+      "example_source": "Your speech is turned into text by a Whisper server on this Mac (\\(BrainLaunch.Voice.localURL)), never sent to a cloud service. The text of your request still goes to the model you picked. Live mode stays off while this is on, because it streams your voice to its model. Set up the server once: the README section Voice that stays on your Mac.",
+      "pattern": "^Your\\ speech\\ is\\ turned\\ into\\ text\\ by\\ a\\ Whisper\\ server\\ on\\ this\\ Mac\\ \\((.+?)\\),\\ never\\ sent\\ to\\ a\\ cloud\\ service\\.\\ The\\ text\\ of\\ your\\ request\\ still\\ goes\\ to\\ the\\ model\\ you\\ picked\\.\\ Live\\ mode\\ stays\\ off\\ while\\ this\\ is\\ on,\\ because\\ it\\ streams\\ your\\ voice\\ to\\ its\\ model\\.\\ Set\\ up\\ the\\ server\\ once:\\ the\\ README\\ section\\ Voice\\ that\\ stays\\ on\\ your\\ Mac\\.$",
+      "raw_template": "Your speech is turned into text by a Whisper server on this Mac (\\(BrainLaunch.Voice.localURL)), never sent to a cloud service. The text of your request still goes to the model you picked. Live mode stays off while this is on, because it streams your voice to its model. Set up the server once: the README section Voice that stays on your Mac.",
+      "shard": "settings-voice.json",
+      "sources": [
+        {
+          "file": "app/Sources/FreefallApp/SettingsView.swift",
+          "line": 374
+        }
+      ],
+      "suggested_replacement": "$1"
+    }
+  ]
+}

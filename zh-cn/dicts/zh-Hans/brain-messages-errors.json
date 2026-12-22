@@ -1,0 +1,19 @@
+{
+  "Local Whisper answer unreadable.": "Local Whisper answer unreadable.",
+  "Local Whisper error (HTTP": "Local Whisper error (HTTP",
+  "Local Whisper redirected (HTTP": "Local Whisper redirected (HTTP",
+  "Local Whisper returned an unreadable answer.": "Local Whisper returned an unreadable answer.",
+  "No audio: hold the talk keys": "No audio: hold the talk keys",
+  "No local Whisper server answers at": "No local Whisper server answers at",
+  "No local Whisper server. See Settings.": "No local Whisper server. See Settings.",
+  "No speech heard": "No speech heard",
+  "Private mode inserts only into the shared app; switch to it first": "Private mode inserts only into the shared app; switch to it first",
+  "Re-enter the key in Settings > Models (or check the key variable for the command line).": "Re-enter the key in Settings > Models (or check the key variable for the command line).",
+  "Still transcribing, try again": "Still transcribing, try again",
+  "Transcribe this audio verbatim. Return only the spoken words, or an empty string if there is no speech.": "Transcribe this audio verbatim. Return only the spoken words, or an empty string if there is no speech.",
+  "Try again in a minute or pick another model.": "Try again in a minute or pick another model.",
+  "on GET; transcription not checked)": "on GET; transcription not checked)",
+  "push to talk is off: pick a speech model on this computer, or set stt": "push to talk is off: pick a speech model on this computer, or set stt",
+  "speech-to-text takes at most": "speech-to-text takes at most",
+  "” did not run:": "” did not run:"
+}

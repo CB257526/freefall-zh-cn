@@ -1,0 +1,19 @@
+{
+  "keys": [
+    {"key": "Download Freefall %@…", "shard": "appkit-menus-alerts.json"},
+    {"key": "Downloading Freefall %@… %lld%%", "shard": "appkit-menus-alerts.json"},
+    {"key": "Restart to Install Freefall %@…", "shard": "appkit-menus-alerts.json"},
+    {"key": "Go back to Freefall %@…", "shard": "appkit-menus-alerts.json"},
+    {"key": "Go back to Freefall %@?", "shard": "appkit-menus-alerts.json"},
+    {"key": "Go back to %@", "shard": "appkit-menus-alerts.json"},
+    {"key": "Keep %@", "shard": "appkit-menus-alerts.json"},
+    {"key": "%@. Hold %@ to talk.", "shard": "appkit-menus-alerts.json"},
+    {"key": "Freefall%@. %@", "shard": "appkit-menus-alerts.json"},
+    {"key": "Freefall: hold %@ to talk. Not sending anything.", "shard": "appkit-menus-alerts.json"},
+    {"key": "Freefall %@ is available (you have %@).", "shard": "appkit-menus-alerts.json"},
+    {"key": "Freefall %@ is available (you have %@). Download?", "shard": "appkit-menus-alerts.json"},
+    {"key": "Freefall %@ is downloaded and verified. Freefall quits and opens again.", "shard": "appkit-menus-alerts.json"},
+    {"key": "Used in Drive and Dry-run.", "shard": "settings-safety-privacy.json"},
+    {"key": "Turn it on here or later in Settings > Privacy.", "shard": "onboarding-share-permissions.json"}
+  ]
+}

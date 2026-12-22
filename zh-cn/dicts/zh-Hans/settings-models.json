@@ -1,0 +1,23 @@
+{
+  "API keys": "API keys",
+  "Brain": "Brain",
+  "Cancel": "Cancel",
+  "Check again": "Check again",
+  "Connected": "Connected",
+  "Finish signing in on the page Codex opened in your browser.": "Finish signing in on the page Codex opened in your browser.",
+  "Key": "Key",
+  "Keys stay in your login Keychain. Freefall hands the selected model's key (and the OpenAI key, for voice) only to the brain it starts on this Mac, as that process's environment: never over the network, never to files or logs. Saving a key or changing the model restarts that brain. A brain you start yourself, or a remote one, uses its own environment.": "Keys stay in your login Keychain. Freefall hands the selected model's key (and the OpenAI key, for voice) only to the brain it starts on this Mac, as that process's environment: never over the network, never to files or logs. Saving a key or changing the model restarts that brain. A brain you start yourself, or a remote one, uses its own environment.",
+  "No page opened? Open the sign-in page": "No page opened? Open the sign-in page",
+  "Paste the key": "Paste the key",
+  "Provider and model": "Provider and model",
+  "Runs codex login for you, then switches Freefall to your ChatGPT plan. Codex opens its sign-in page and keeps its own sign-in; Freefall never sees it.": "Runs codex login for you, then switches Freefall to your ChatGPT plan. Codex opens its sign-in page and keeps its own sign-in; Freefall never sees it.",
+  "Save": "Save",
+  "Saved in Keychain": "Saved in Keychain",
+  "Sign in with ChatGPT": "Sign in with ChatGPT",
+  "Sign-in cancelled.": "Sign-in cancelled.",
+  "Start the brain automatically": "Start the brain automatically",
+  "The Codex CLI is not installed. Install it (github.com/openai/codex), then sign in here.": "The Codex CLI is not installed. Install it (github.com/openai/codex), then sign in here.",
+  "Try again": "Try again",
+  "Use my ChatGPT plan": "Use my ChatGPT plan",
+  "When nothing answers at a local brain URL, Freefall starts one with your model and keys.": "When nothing answers at a local brain URL, Freefall starts one with your model and keys."
+}
